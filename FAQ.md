@@ -1,60 +1,36 @@
-# Frequently Asked Questions
+# ❓ Frequently Asked Questions
 
-## General
+---
 
-### What AI models work with Athena?
+### 💰 Is this free?
 
-Athena is designed for AI IDEs with agentic capabilities:
+**Yes.** The Athena code is open-source (MIT License).
+However, you must provide your own API keys for the LLMs (Google Gemini or Anthropic Claude) and the Vector Database (Supabase).
 
-- **Google Antigravity** (Gemini) — Primary development environment
-- **Cursor** — Compatible with adaptations
-- **Windsurf** — Compatible with adaptations
+- **Gemini**: Free tier available (AI Studio).
+- **Supabase**: Free tier is sufficient for personal use.
 
-The framework is model-agnostic; the patterns work with any sufficiently capable LLM.
+### 🤖 How is this different from ChatGPT / Claude Web UI?
 
-### Is this a library I install?
+**Memory and Ownership.**
 
-No. Athena is a **framework** — a set of files, patterns, and workflows you adapt to your needs. There's no package to install; you clone/fork the repo and customize.
+- **ChatGPT**: A stateless chat interface. It forgets you when the context window slides.
+- **Athena**: A stateful OS. It indexes everything, so you can recall a decision made 6 months ago. Plus, **you own the data** (local Markdown files).
 
-### How much does it cost?
+### 🔒 Is my data precise?
 
-The framework itself is free (MIT License). Costs come from your AI provider usage. At heavy usage with Gemini Pro, expect ~$5-15/day in API costs.
+**Yes.**
 
-## Technical
+- Your "Brain" lives in local Markdown files on your disk.
+- Embeddings are sent to Supabase (if configured), but you control the keys.
+- Nothing is sent to "Winston's server." There is no middleman.
 
-### Why file-based instead of a database?
+### 🧠 Can I use other models (OpenAI, Llama)?
 
-- **Portability**: Works with any AI IDE
-- **Transparency**: All state is human-readable
-- **Git-native**: Full version control for free
-- **No dependencies**: No server, no runtime
+Currently, Athena is optimized for **Gemini 1.5/3.0** (Google) and **Claude 3.5/Opus** (Anthropic) because of their large context windows.
+Support for generic OpenAI-compatible endpoints is on the roadmap, but not prioritized.
 
-### What's the vector database for?
+### 📉 Does it hallucinate?
 
-Supabase (pgvector) stores embeddings of your session logs and documents for semantic search. This enables "memory" across sessions — the AI can find relevant past context even with fuzzy queries.
-
-### Can I use this without a vector database?
-
-Yes. The vector DB is optional. You can use local grep/file search as a fallback. You'll lose semantic search but retain all other functionality.
-
-## Troubleshooting
-
-### My AI isn't following the protocols
-
-Ensure:
-
-1. Core Identity is loaded at session start (`/start`)
-2. Protocols are referenced by number in your prompts
-3. Files are under 500 lines (context limits)
-
-### Session logs aren't being saved
-
-Check that:
-
-1. `quicksave.py` script exists and is executable
-2. The session log directory exists
-3. The AI has tool access to run commands
-
-## More Questions?
-
-Open an [issue](https://github.com/winstonkoh87/Athena-Public/issues) with the Question template.
+All LLMs hallucinate. Athena minimizes this via **RAG (Retrieval Augmented Generation)**.
+By forcing the model to read your *own* notes before answering, accuracy increases significantly.

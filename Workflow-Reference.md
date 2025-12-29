@@ -1,49 +1,78 @@
-# Workflow Reference
+# ⚡ Workflow Reference
 
-Workflows are reusable task sequences triggered by slash commands.
+Athena uses a "Slash Command" interface to trigger complex agentic behaviors. These commands are defined in `.agent/workflows/`.
 
-## Core Workflows
-
-| Command | Purpose | Latency |
-|:--------|:--------|:--------|
-| `/start` | Boot session, load core identity | Ultra-low |
-| `/end` | Close session, save insights | Low |
-| `/refactor` | Deep workspace audit and sync | High |
-| `/diagnose` | Read-only health check | Low |
-
-## Research Workflows
-
-| Command | Purpose |
-|:--------|:--------|
-| `/research` | Multi-source deep research |
-| `/search` | Web search with citations |
-| `/semantic` | Vector DB + local search |
-
-## Thinking Workflows
-
-| Command | Purpose | Depth |
-|:--------|:--------|:------|
-| `/think` | Force elevated reasoning | Medium |
-| `/ultrathink` | Maximum reasoning depth | Maximum |
-
-## Creating Your Own Workflow
-
-Workflows are Markdown files in `.agent/workflows/` with YAML frontmatter:
-
-```yaml
----
-description: Brief description of what this workflow does
 ---
 
-# /your-workflow — Execution Script
+## 🟢 `/start` (The Boot Sequence)
 
-## Step 1: First Action
-...
+> **Purpose**: Initialize a new work session.
 
-## Step 2: Second Action
-...
-```
+**What it does:**
 
-## Examples
+1. **Loads Core Identity**: Reads `.framework/v7.0/modules/Core_Identity.md`.
+2. **Loads Project State**: Reads `.context/project_state.md`.
+3. **Priming**: Runs `boot.py` to fetch context from the *previous* session.
+4. **Ready**: hands control to you.
 
-See the [examples/workflows](https://github.com/winstonkoh87/Athena-Public/tree/main/examples/workflows) directory for complete workflow files.
+**Usage:**
+Type `/start` at the beginning of any new chat thread.
+
+---
+
+## 🔴 `/end` (The Commit Sequence)
+
+> **Purpose**: Save progress and close the session.
+
+**What it does:**
+
+1. **Summarize**: Generates a bulleted list of what was accomplished.
+2. **Extract**: Identifies new decisions, protocols, or debts.
+3. **File**: Writes a new session log to `.context/memories/session_logs/`.
+4. **Sync**: Pushes new memories to the Vector DB.
+
+**Usage:**
+Type `/end` when you are done. *Never close a tab without ending.*
+
+---
+
+## 🧠 `/think` (Deep Reasoning)
+
+> **Purpose**: Force a high-latency, high-quality response.
+
+**What it does:**
+
+1. **Escalation**: Switches the model to "Executive Mode."
+2. **Constraint Check**: Validates the request against the "Constraints Master" file.
+3. **Parallel Reasoning**: Explores 3 concurrent mental "tracks."
+4. **Synthesis**: Converges on the most robust answer.
+
+**Usage:**
+Use for architectural decisions, risk analysis, or complex coding tasks.
+
+---
+
+## 🧹 `/refactor` (System Maintenance)
+
+> **Purpose**: Clean up the workspace and sync state.
+
+**What it does:**
+
+1. **Audit**: Checks for orphaned files and broken links.
+2. **Sync**: Ensures Supabase and Local files are 1:1.
+3. **Format**: Standardizes Markdown formatting.
+
+**Usage:**
+Run weekly or after a heavy coding sprint.
+
+---
+
+## 🛡️ Protocol Usage
+
+Protocols are "Standard Operating Procedures" for the AI. You can invoke them by ID.
+
+- **Protocol 168**: Project State Management
+- **Protocol 242**: Latent Cluster Activation
+- **Protocol 41**: Adaptive Response Mode
+
+*See `examples/protocols/` in the repo for the full registry.*

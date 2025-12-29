@@ -1,44 +1,75 @@
-# Getting Started
+# 🚀 Getting Started
 
-This guide will help you set up your own Athena-style AI personal assistant.
+Ready to build your own sovereign AI system? Follow this guide to boot Athena locally.
+
+---
 
 ## Prerequisites
 
-- An AI IDE with agentic capabilities (e.g., Google Antigravity, Cursor, Windsurf)
-- Basic familiarity with Markdown
-- A text editor or IDE
+- **Python 3.10+** (3.12 recommended)
+- **Git**
+- **Supabase Account** (Free tier is sufficient)
+- **API Keys**: Google Gemini (AI Studio) or Anthropic Claude.
 
-## Quick Start (5 Minutes)
+---
 
-### Step 1: Create Your Directory Structure
+## 1. Clone the Repository
 
-```
-your-project/
-├── .agent/
-│   ├── workflows/      # Reusable task sequences
-│   ├── scripts/        # Automation scripts
-│   └── skills/         # Protocols and capabilities
-├── .context/
-│   ├── memories/       # Session logs, case studies
-│   └── references/     # External sources
-└── .framework/
-    └── modules/        # Core identity and laws
+```bash
+git clone https://github.com/winstonkoh87/Athena-Public.git
+cd Athena-Public
 ```
 
-### Step 2: Define Your Core Identity
+## 2. Install Dependencies
 
-Create a `Core_Identity.md` file that defines:
+We use `pip` with `pyproject.toml` for modern dependency management.
 
-- Your operating principles
-- Decision-making frameworks
-- Constraints and boundaries
+```bash
+# Basic install (SDK only)
+pip install -e .
 
-### Step 3: Create Your First Workflow
+# Full install (Search + Reranking support)
+pip install -e ".[full]"
+```
 
-Start with a simple `/start` workflow that loads your core identity at the beginning of each session.
+## 3. Configuration
 
-## Next Steps
+Copy the example environment file:
 
-- Read the [Architecture Overview](Architecture-Overview)
-- Explore [example workflows](https://github.com/winstonkoh87/Athena-Public/tree/main/examples/workflows)
-- Check the [FAQ](FAQ) for common questions
+```bash
+cp .env.example .env
+```
+
+Edit `.env` and add your keys:
+
+```ini
+GOOGLE_API_KEY="your_gemini_key"
+SUPABASE_URL="your_supabase_url"
+SUPABASE_KEY="your_supabase_anon_key"
+```
+
+## 4. First Boot
+
+Run the bootstrapper to initialize your local memory:
+
+```bash
+python examples/quickstart/01_boot.py
+```
+
+You should see:
+
+```text
+⚡ ATHENA BOOT SEQUENCE
+----------------------
+✅ Core Identity loaded
+✅ Semantic Memory primed
+⚡ Ready. Session 1 started.
+```
+
+---
+
+## 5. Next Steps
+
+- Try the **[Search Demo](Workflow-Reference)** used in the README.
+- Customize your **[Core Identity](Philosophy)** in `.framework/`.
+- Read the **[Architecture Overview](Architecture-Overview)** to understand how to scale.

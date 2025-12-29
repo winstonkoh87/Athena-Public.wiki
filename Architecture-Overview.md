@@ -1,53 +1,71 @@
-# Architecture Overview
+# 🏗️ Architecture Overview
 
-Athena uses a modular, file-based architecture designed for AI-native workflows.
+Athena is designed as a **Hybrid RAG** system. It keeps your data locally (Markdown) but syncs it to the cloud (Supabase) for fast semantic retrieval.
 
-## Core Principles
+---
 
-| Principle | Description |
-|:----------|:------------|
-| **Modular** | Each capability lives in its own file (<500 lines) |
-| **Protocol-Driven** | Logic flows reference Protocol IDs for traceability |
-| **Script-First** | All features must be executable via scripts |
-| **Persistent Memory** | Sessions logged and searchable via vector DB |
+## 🧩 System Manifest
 
-## Directory Structure
+The system is composed of three primary layers:
 
+1. **The Soul (`.framework/`)**: Immutable laws, identity core, and operating principles.
+2. **The Brain (`.context/`)**: Long-term memory, project state, and user profile.
+3. **The Hands (`.agent/`)**: Executable scripts, tools, and protocols.
+
+```mermaid
+graph TD
+    subgraph Local_Filesystem [Local: /Users/username/Project Athena]
+        Framework[.framework<br/>(Core Identity)]
+        Context[.context<br/>(Memories)]
+        Agent[.agent<br/>(Scripts & Tools)]
+        Public[Athena-Public<br/>(Sanitized Mirror)]
+    end
+
+    subgraph Cloud_Infrastructure [Cloud: Supabase]
+        VectorDB[(pgvector<br/>Embeddings)]
+        Edge[Edge Functions<br/>(Sync Logic)]
+    end
+
+    subgraph Intelligence [AI Models]
+        Gemini[Gemini 3 Pro]
+        Claude[Claude Opus]
+    end
+
+    Agent -->|Reads| Framework
+    Agent -->|Reads/Writes| Context
+    Agent -->|Syncs| VectorDB
+    VectorDB -->|Retrieves| Agent
+    Agent -->|Infers| Gemini
+    Agent -->|Infers| Claude
+    Agent -->|Publishes| Public
+
+    style Local_Filesystem fill:#f9f9f9,stroke:#333,stroke-width:2px
+    style Cloud_Infrastructure fill:#e1f5fe,stroke:#03a9f4,stroke-width:2px
+    style Intelligence fill:#f3e5f5,stroke:#9c27b0,stroke-width:2px
 ```
-.framework/     → The Soul (Core Identity, Laws)
-.context/       → The Brain (Memories, State, Profile)
-.agent/         → The Hands (Scripts, Workflows, Protocols)
-```
 
-## The Memory Cycle
+---
 
-```
-Session Start → Load Core Identity
-     ↓
-Conversation → Semantic Search (Prior Context)
-     ↓
-Insight → Auto-Document to Appropriate Location
-     ↓
-Session End → Quicksave + Index Update
-     ↓
-Periodic → Refactor (Sync to Vector DB)
-```
+## 🛠️ Tech Stack
 
-## Key Components
+| Component | Choice | Rationale |
+| :--- | :--- | :--- |
+| **Orchestrator** | Google Antigravity | Integrated agentic IDE environment. |
+| **Language** | Python 3.14+ | Standard for AI/ML engineering. |
+| **Vector DB** | Supabase (pgvector) | Open-source, SQL-compatible, scale-to-zero. |
+| **Embeddings** | `text-embedding-004` | Google's latest model (768-dim), optimized for Gemini. |
+| **Sync** | Async Python | Non-blocking background synchronization. |
+| **Memory Format** | Markdown (.md) | Future-proof, vendor-neutral, human-readable. |
 
-### Workflows
+---
 
-Reusable task sequences triggered by `/commands`. Example: `/start`, `/refactor`, `/end`.
+## ⚡ The Retrieval Pipeline (Hybrid RAG)
 
-### Protocols
+Athena doesn't just "search." It fuses multiple signals to find the right context.
 
-Numbered decision frameworks (e.g., Protocol 77: Adaptive Latency). Referenced inline during reasoning.
+1. **Semantic Search**: Finds conceptually similar documents (e.g., "investment strategy" matches "financial planing").
+2. **Keyword Search (BM25)**: Finds exact matches (e.g., "Protocol 168").
+3. **Reciprocal Rank Fusion (RRF)**: Combines semantic and keyword results.
+4. **Cross-Encoder Reranking**: A smaller model reads the top 10 results and re-orders them by true relevance.
 
-### Sessions
-
-Timestamped logs of every conversation, enabling full auditability and pattern analysis.
-
-## Learn More
-
-- [Workflow Reference](Workflow-Reference)
-- [Main README](https://github.com/winstonkoh87/Athena-Public)
+> **Result**: Athena finds the finding, not just the word.
