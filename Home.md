@@ -2,6 +2,8 @@
 
 > **The Bionic Operating System towards Sovereign Agency.**
 
+*Last Updated: 2026-02-02*
+
 Athena is not just a "chatbot." It is a comprehensive **AI-augmented knowledge management system** designed to solve the "Context Window Problem" of modern LLMs. It acts as a persistent memory layer and executive function for your digital life.
 
 ---
