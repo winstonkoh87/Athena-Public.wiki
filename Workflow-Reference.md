@@ -10,7 +10,7 @@ Athena uses a "Slash Command" interface to trigger complex agentic behaviors. Th
 
 **What it does:**
 
-1. **Loads Core Identity**: Reads `.framework/v7.0/modules/Core_Identity.md`.
+1. **Loads Core Identity**: Reads `.framework/v8.2-stable/modules/Core_Identity.md`.
 2. **Loads Project State**: Reads `.context/project_state.md`.
 3. **Priming**: Runs `boot.py` to fetch context from the *previous* session.
 4. **Ready**: hands control to you.

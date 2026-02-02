@@ -51,7 +51,7 @@ graph TD
 | Component | Choice | Rationale |
 | :--- | :--- | :--- |
 | **Orchestrator** | Google Antigravity | Integrated agentic IDE environment. |
-| **Language** | Python 3.14+ | Standard for AI/ML engineering. |
+| **Language** | Python 3.10+ | Standard for AI/ML engineering. |
 | **Vector DB** | Supabase (pgvector) | Open-source, SQL-compatible, scale-to-zero. |
 | **Embeddings** | `text-embedding-004` | Google's latest model (768-dim), optimized for Gemini. |
 | **Sync** | Async Python | Non-blocking background synchronization. |
