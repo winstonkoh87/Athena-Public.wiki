@@ -2,6 +2,26 @@
 
 Athena uses a "Slash Command" interface to trigger complex agentic behaviors. These commands are defined in `.agent/workflows/`.
 
+*Last Updated: 2026-02-05*
+
+---
+
+## 🖥️ CLI Commands
+
+> **New in v1.6.0**: Global CLI for managing your Athena workspace.
+
+```bash
+athena                    # Boot session
+athena init .             # Initialize workspace in current directory
+athena init --here        # Same as above (alias)
+athena init --ide cursor  # Init with IDE-specific config
+athena check              # Run system health check
+athena save "summary"     # Quicksave checkpoint
+athena --end              # Close session and save
+athena --version          # Show version
+athena --help             # Show all commands
+```
+
 ---
 
 ## 🟢 `/start` (The Boot Sequence)

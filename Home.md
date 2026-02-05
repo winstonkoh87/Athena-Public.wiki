@@ -1,8 +1,8 @@
 # 🏛️ Welcome to Project Athena
 
-> **The Bionic Operating System towards Sovereign Agency.**
+> **Build Your Own AI Agent in 5 Minutes**
 
-*Last Updated: 2026-02-02*
+*Last Updated: 2026-02-05*
 
 Athena is not just a "chatbot." It is a comprehensive **AI-augmented knowledge management system** designed to solve the "Context Window Problem" of modern LLMs. It acts as a persistent memory layer and executive function for your digital life.
 
@@ -34,12 +34,31 @@ graph LR
 
 ---
 
+## 🚀 Quick Start (5 Minutes)
+
+```bash
+# Step 1: Install the CLI
+pip install athena-cli
+
+# Step 2: Create your agent folder
+mkdir MyAgent && cd MyAgent
+
+# Step 3: Initialize Athena
+athena init .
+
+# Step 4: Open in your AI IDE and type /start
+```
+
+> See [Getting Started](Getting-Started) for detailed instructions.
+
+---
+
 ## 🗺️ Navigation
 
 | Module | Description |
 | :--- | :--- |
-| **🚀 [Getting Started](Getting-Started)** | Installation, configuration, and your first boot. |
-| **🏗️ [Architecture](Architecture-Overview)** | Deep dive into the Hybrid RAG, System Prompt, and Tech Stack. |
+| **🚀 [Getting Started](Getting-Started)** | Installation, CLI commands, and your first boot. |
+| **🏗️ [Architecture](Architecture-Overview)** | Deep dive into the Exocortex Model, Hybrid RAG, and Tech Stack. |
 | **⚡ [Workflows](Workflow-Reference)** | Usage guide for `/start`, `/think`, `/refactor`, and other commands. |
 | **🧠 [Philosophy](Philosophy)** | The "Amoral Realism" and "Schlep Acceptance" mindsets behind the code. |
 | **❓ [FAQ](FAQ)** | Common questions about privacy, cost, and models. |

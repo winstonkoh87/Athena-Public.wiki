@@ -1,44 +1,86 @@
 # 🚀 Getting Started
 
-Ready to build your own sovereign AI system? Follow this guide to boot Athena locally.
+Ready to build your own sovereign AI system? Follow this guide to boot Athena.
+
+*Last Updated: 2026-02-05*
 
 ---
 
-## Prerequisites
+## Option A: Start Fresh (Recommended)
 
-- **Python 3.10+** (3.12 recommended)
-- **Git**
-- **Supabase Account** (Free tier is sufficient)
-- **API Keys**: Google Gemini (AI Studio) or Anthropic Claude.
+### Step 1: Install the CLI
+
+```bash
+pip install athena-cli
+```
+
+> Or via [uv](https://docs.astral.sh/uv/) (faster): `uv tool install athena-cli --from git+https://github.com/winstonkoh87/Athena-Public.git`
+
+### Step 2: Create Your Agent Folder
+
+```bash
+mkdir MyAgent
+cd MyAgent
+```
+
+### Step 3: Initialize Athena
+
+```bash
+athena init .
+```
+
+> This creates `.agent/`, `.context/`, `.framework/` in your folder.
+
+### Step 4: Open in Your AI IDE
+
+- Open `MyAgent` folder in [Antigravity](https://antigravity.google/), Cursor, or VS Code
+- Type `/start` to boot your agent
+- Work with your agent
+- Type `/end` to save the session
+
+### Optional: IDE-Specific Config
+
+```bash
+athena init --ide antigravity  # Creates AGENTS.md
+athena init --ide cursor       # Creates .cursor/rules.md
+athena check                   # Verify installation
+```
 
 ---
 
-## 1. Clone the Repository
+## Option B: Clone & Explore (Full Reference)
+
+| Step | Action |
+|------|--------|
+| **1** | **[Download Antigravity](https://antigravity.google/)** — Install the IDE |
+| **2** | **Clone this repo** — `git clone https://github.com/winstonkoh87/Athena-Public` |
+| **3** | **Open the folder** — Open in Antigravity as a workspace |
+| **4** | **Ask the AI: "What should I do next?"** — It reads the repo and guides you |
+| **5** | **Enjoy your bionic brain** — Type `/start` to boot, work, then `/end` to save |
+
+---
+
+## CLI Commands Reference
 
 ```bash
-git clone https://github.com/winstonkoh87/Athena-Public.git
-cd Athena-Public
+athena                    # Boot session
+athena init .             # Initialize workspace in current directory
+athena init --here        # Same as above (alias)
+athena init --ide cursor  # Init with IDE-specific config
+athena check              # Run system health check
+athena save "summary"     # Quicksave checkpoint
+athena --end              # Close session and save
+athena --version          # Show version
+athena --help             # Show all commands
 ```
 
-## 2. Install Dependencies
+---
 
-We use `pip` with `pyproject.toml` for modern dependency management.
+## Prerequisites (Optional Cloud Features)
 
-```bash
-# Basic install (SDK only)
-pip install -e .
-
-# Full install (Search + Reranking support)
-pip install -e ".[full]"
-```
-
-## 3. Configuration
-
-Copy the example environment file:
-
-```bash
-cp .env.example .env
-```
+- **Python 3.10+** (3.13 recommended)
+- **Supabase Account** (Free tier, for cloud vector search)
+- **API Keys**: Google Gemini or Anthropic Claude
 
 Edit `.env` and add your keys:
 
@@ -48,28 +90,10 @@ SUPABASE_URL="your_supabase_url"
 SUPABASE_KEY="your_supabase_anon_key"
 ```
 
-## 4. First Boot
-
-Run the bootstrapper to initialize your local memory:
-
-```bash
-python examples/quickstart/01_boot.py
-```
-
-You should see:
-
-```text
-⚡ ATHENA BOOT SEQUENCE
-----------------------
-✅ Core Identity loaded
-✅ Semantic Memory primed
-⚡ Ready. Session 1 started.
-```
-
 ---
 
-## 5. Next Steps
+## Next Steps
 
-- Try the **[Search Demo](Workflow-Reference)** used in the README.
-- Customize your **[Core Identity](Philosophy)** in `.framework/`.
-- Read the **[Architecture Overview](Architecture-Overview)** to understand how to scale.
+- Try the **[Workflow Reference](Workflow-Reference)** for advanced commands.
+- Read the **[Architecture Overview](Architecture-Overview)** to understand the system.
+- Customize your **[Philosophy](Philosophy)** in `.framework/`.

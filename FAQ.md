@@ -1,5 +1,7 @@
 # ❓ Frequently Asked Questions
 
+*Last Updated: 2026-02-05*
+
 ---
 
 ### 💰 Is this free?
@@ -10,6 +12,16 @@ However, you must provide your own API keys for the LLMs (Google Gemini or Anthr
 - **Gemini**: Free tier available (AI Studio).
 - **Supabase**: Free tier is sufficient for personal use.
 
+### 🚀 How do I install it?
+
+```bash
+pip install athena-cli
+mkdir MyAgent && cd MyAgent
+athena init .
+```
+
+Then open the folder in your AI IDE and type `/start`.
+
 ### 🤖 How is this different from ChatGPT / Claude Web UI?
 
 **Memory and Ownership.**
@@ -17,7 +29,7 @@ However, you must provide your own API keys for the LLMs (Google Gemini or Anthr
 - **ChatGPT**: A stateless chat interface. It forgets you when the context window slides.
 - **Athena**: A stateful OS. It indexes everything, so you can recall a decision made 6 months ago. Plus, **you own the data** (local Markdown files).
 
-### 🔒 Is my data precise?
+### 🔒 Is my data private?
 
 **Yes.**
 
@@ -34,3 +46,14 @@ Support for generic OpenAI-compatible endpoints is on the roadmap, but not prior
 
 All LLMs hallucinate. Athena minimizes this via **RAG (Retrieval Augmented Generation)**.
 By forcing the model to read your *own* notes before answering, accuracy increases significantly.
+
+### 📁 Should I put my life data inside or outside the Athena folder?
+
+**Start nested (inside), graduate to separated (outside) later.**
+
+| Approach | Best For |
+|----------|----------|
+| **Nested** | New users. Zero config. AI sees everything. |
+| **Separated** | Power users. Requires symlinks. |
+
+See [Architecture Overview](Architecture-Overview#which-structure-should-you-use) for details.
