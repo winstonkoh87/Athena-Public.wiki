@@ -1,30 +1,45 @@
 # 🏗️ Architecture Overview
 
-Athena is designed as a **Hybrid RAG** system. It keeps your data locally (Markdown) but syncs it to the cloud (Supabase) for fast semantic retrieval.
+Athena is the **Operating System for AI Agents** — a Hybrid RAG system that keeps your data locally (Markdown) and syncs to the cloud (Supabase) for fast semantic retrieval.
 
-*Last Updated: 2026-02-05*
+*Last Updated: 2026-02-12 · v8.5.0*
 
 ---
 
-## 🧠 The Exocortex Model
+## 🧠 The OS Analogy
 
-> **Athena is not just a coding assistant. It is a Centralised HQ for your entire life.**
+> **Athena is not just a coding assistant. It is the infrastructure that gives AI agents state, time-awareness, and self-correction.**
+
+| OS Layer | Linux | Athena |
+|----------|-------|--------|
+| **Kernel** | Hardware abstraction | Memory persistence + retrieval (VectorRAG, Supabase) |
+| **File System** | ext4, NTFS | Canonical Memory, Session Logs, Tag Index |
+| **Process Mgmt** | cron, systemd | Heartbeat, Daily Briefing, Self-Optimization (launchd) |
+| **Shell / CLI** | bash, zsh | MCP Tool Server, `/start`, `/end`, `think` |
+| **Permissions** | chmod, users/groups | 4-level Permissioning Layer, Secret Mode |
+| **Package Manager** | apt, yum | Protocols, Skills, Workflows |
+
+---
+
+## 🏛️ The Hub Architecture
+
+Athena is a central workspace for your projects, knowledge, and decisions.
 
 ```mermaid
 graph TD
     subgraph "Your Desktop"
-        WORK[📁 Work]
-        WEALTH[📁 Wealth]
-        HEALTH[📁 Health]
+        WORK["📁 Work"]
+        WEALTH["📁 Wealth"]
+        HEALTH["📁 Health"]
     end
 
-    subgraph "The Brain"
-        ATHENA[🧠 Project Athena]
+    subgraph "The OS"
+        ATHENA["🧠 Project Athena"]
     end
 
     subgraph "The Interface"
-        IDE[⚡ Agentic IDE]
-        USER[👤 You]
+        IDE["⚡ Agentic IDE"]
+        USER["👤 You"]
     end
 
     USER --> IDE
@@ -39,7 +54,7 @@ graph TD
 
 | Component | Role |
 |-----------|------|
-| **Athena** | The Brain — logic, memory, protocols |
+| **Athena** | The OS — memory, scheduling, governance |
 | **External Folders** | The Body — raw files, documents |
 | **Agentic IDE** | The Nervous System — compute & interface |
 
@@ -47,38 +62,36 @@ graph TD
 
 | Approach | Description | Best For |
 |----------|-------------|----------|
-| **Nested (Recommended)** | Work/Wealth/Health folders **inside** your Athena folder (e.g., `.context/Life/`) | **New users**. Zero config. AI sees everything automatically. |
-| **Separated (Advanced)** | Folders live **outside** Athena on your Desktop, connected via symlinks | **Power users**. Cleaner desktop, but requires symlink setup. |
+| **Nested (Recommended)** | Work/Wealth/Health folders **inside** your Athena folder | **New users**. Zero config. |
+| **Separated (Advanced)** | Folders live **outside** Athena, connected via symlinks | **Power users**. Cleaner desktop. |
 
-> **💡 Tip**: Start nested, graduate to separated. The diagram above shows the *aspirational end-state*. On Day 1, just run `athena init MyAgent` — everything lives inside one folder and the AI works out of the box.
+> **💡 Tip**: Start nested, graduate to separated.
 
 ---
 
 ## 🧩 System Manifest
 
-The system is composed of three primary layers:
+Three primary layers:
 
-1. **The Soul (`.framework/`)**: Immutable laws, identity core, and operating principles.
-2. **The Brain (`.context/`)**: Long-term memory, project state, and user profile.
-3. **The Hands (`.agent/`)**: Executable scripts, tools, and protocols.
+1. **The Soul (`.framework/`)**: Immutable laws, identity core, operating principles.
+2. **The Brain (`.context/`)**: Long-term memory, project state, user profile.
+3. **The Hands (`.agent/`)**: Executable scripts, tools, protocols.
 
 ```mermaid
 graph TD
-    subgraph Local_Filesystem [Local: /Users/username/Project Athena]
-        Framework[.framework<br/>(Core Identity)]
-        Context[.context<br/>(Memories)]
-        Agent[.agent<br/>(Scripts & Tools)]
-        Public[Athena-Public<br/>(Sanitized Mirror)]
+    subgraph Local_Filesystem ["Local: Your Machine"]
+        Framework[".framework<br/>(Core Identity)"]
+        Context[".context<br/>(Memories)"]
+        Agent[".agent<br/>(Scripts & Tools)"]
     end
 
-    subgraph Cloud_Infrastructure [Cloud: Supabase]
-        VectorDB[(pgvector<br/>Embeddings)]
-        Edge[Edge Functions<br/>(Sync Logic)]
+    subgraph Cloud_Infrastructure ["Cloud: Supabase"]
+        VectorDB[("pgvector<br/>Embeddings")]
     end
 
-    subgraph Intelligence [AI Models]
-        Gemini[Gemini 3 Pro]
-        Claude[Claude Opus]
+    subgraph Intelligence ["AI Models"]
+        Gemini["Gemini 3 Pro"]
+        Claude["Claude Opus"]
     end
 
     Agent -->|Reads| Framework
@@ -87,12 +100,36 @@ graph TD
     VectorDB -->|Retrieves| Agent
     Agent -->|Infers| Gemini
     Agent -->|Infers| Claude
-    Agent -->|Publishes| Public
-
-    style Local_Filesystem fill:#f9f9f9,stroke:#333,stroke-width:2px
-    style Cloud_Infrastructure fill:#e1f5fe,stroke:#03a9f4,stroke-width:2px
-    style Intelligence fill:#f3e5f5,stroke:#9c27b0,stroke-width:2px
 ```
+
+---
+
+## 🔌 MCP Server (v8.5.0)
+
+9 tools + 2 resources via [Model Context Protocol](https://modelcontextprotocol.io/). Dual transport (stdio + SSE).
+
+| Tool | Permission | Description |
+|------|-----------|-------------|
+| `smart_search` | read | Hybrid RAG with RRF fusion |
+| `agentic_search` | read | Multi-query decomposition + validation |
+| `quicksave` | write | Save checkpoint to session log |
+| `health_check` | read | System health audit |
+| `recall_session` | read | Read session log content |
+| `governance_status` | read | Triple-Lock compliance state |
+| `list_memory_paths` | read | Memory directory inventory |
+| `set_secret_mode` | admin | Toggle demo mode |
+| `permission_status` | read | Show access state & tool manifest |
+
+---
+
+## ⚡ The Retrieval Pipeline (Hybrid RAG)
+
+1. **Semantic Search**: Finds conceptually similar documents via embeddings.
+2. **Keyword Search (BM25)**: Finds exact matches.
+3. **Reciprocal Rank Fusion (RRF)**: Combines semantic and keyword results.
+4. **Agentic Validation** (v8.5.0): Cosine similarity validation filters low-confidence results.
+
+> **Result**: Athena finds the *meaning*, not just the word.
 
 ---
 
@@ -104,18 +141,7 @@ graph TD
 | **Orchestrator** | Google Antigravity | Integrated agentic IDE environment. |
 | **Language** | Python 3.10+ | Standard for AI/ML engineering. |
 | **Vector DB** | Supabase (pgvector) | Open-source, SQL-compatible, scale-to-zero. |
-| **Embeddings** | `text-embedding-004` | Google's latest model (768-dim), optimized for Gemini. |
+| **Embeddings** | `text-embedding-004` | Google's latest model (768-dim). |
 | **Memory Format** | Markdown (.md) | Future-proof, vendor-neutral, human-readable. |
-
----
-
-## ⚡ The Retrieval Pipeline (Hybrid RAG)
-
-Athena doesn't just "search." It fuses multiple signals to find the right context.
-
-1. **Semantic Search**: Finds conceptually similar documents (e.g., "investment strategy" matches "financial planning").
-2. **Keyword Search (BM25)**: Finds exact matches (e.g., "Protocol 168").
-3. **Reciprocal Rank Fusion (RRF)**: Combines semantic and keyword results.
-4. **Cross-Encoder Reranking**: A smaller model reads the top 10 results and re-orders them by true relevance.
-
-> **Result**: Athena finds the *meaning*, not just the word.
+| **File Watcher** | `watchdog` | Auto-index on file change (Heartbeat). |
+| **Scheduling** | `launchd` | macOS daemon for Daily Briefing, Self-Optimize. |
