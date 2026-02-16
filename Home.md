@@ -1,9 +1,9 @@
 # 🏛️ Welcome to Project Athena
 
 > **The Linux for AI Agents**
-> Open Source. Sovereign. Bounded.
+> Sovereign. Bounded. Bionic.
 
-*Last Updated: 2026-02-12 · v8.5.0*
+*Last Updated: 2026-02-16 · v8.6.0*
 
 Athena is not an AI Agent. It is the **Operating System** they run on.
 
@@ -65,8 +65,8 @@ cd MyAgent
 
 ## 📊 Community
 
-- **650K+** Reddit views · **1,700+** upvotes · **5,300+** shares
+- **1,076+** Sessions Logged · **324** Protocols · **218** Scripts
 - **#1 All-Time** on r/ChatGPT · **#2 All-Time** on r/GeminiAI
-- **263** GitHub Stars · **MIT Licensed**
+- **271** GitHub Stars · **MIT Licensed**
 
 See the [Main Repository](https://github.com/winstonkoh87/Athena-Public) for code.

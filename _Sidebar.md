@@ -23,5 +23,5 @@
 ### External Links
 
 - [Main Repository](https://github.com/winstonkoh87/Athena-Public)
-- [Website](https://winstonkoh87.com/athena/)
+- [Website](https://winstonkoh87.com)
 - [Releases](https://github.com/winstonkoh87/Athena-Public/releases)
