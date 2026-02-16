@@ -1,6 +1,6 @@
 # ❓ Frequently Asked Questions
 
-*Last Updated: 2026-02-12 · v8.5.0*
+*Last Updated: 2026-02-17 · v9.2.0*
 
 ---
 
@@ -17,6 +17,8 @@ You provide your own API keys for the LLMs and Vector Database.
 ```bash
 git clone https://github.com/winstonkoh87/Athena-Public.git MyAgent
 cd MyAgent
+pip install -e .
+athena check    # Verify installation
 # Open in Antigravity, Cursor, or VS Code → type /start
 ```
 
@@ -46,11 +48,11 @@ Or use [GitHub Codespaces](https://codespaces.new/winstonkoh87/Athena-Public) fo
 
 ### 🧠 Can I use other models (OpenAI, Llama)?
 
-Athena is model-agnostic by design. It's optimized for **Gemini 3 Pro** and **Claude Opus 4.6** because of their large context windows, but the memory layer works with any LLM. That's the point — *own the state, rent the intelligence*.
+Athena is model-agnostic by design. It's optimized for **Gemini Pro** and **Claude Opus** because of their large context windows, but the memory layer works with any LLM. That's the point — *own the state, rent the intelligence*.
 
 ### 📉 Does it hallucinate?
 
-All LLMs hallucinate. Athena minimizes this via **Hybrid RAG** (Retrieval Augmented Generation) — forcing the model to read *your own notes* before answering. Agentic Search (v8.5.0) adds cosine validation to filter low-confidence results.
+All LLMs hallucinate. Athena minimizes this via **Hybrid RAG** (Retrieval Augmented Generation) — forcing the model to read *your own notes* before answering. Agentic Search adds cosine validation to filter low-confidence results, and the Semantic Cache avoids redundant retrievals.
 
 ### 📁 Should I put my life data inside or outside the Athena folder?
 
@@ -58,11 +60,14 @@ All LLMs hallucinate. Athena minimizes this via **Hybrid RAG** (Retrieval Augmen
 
 See [Architecture Overview](Architecture-Overview#which-structure-should-you-use) for details.
 
-### 🏗️ What's new in v8.5.0?
+### 🏗️ What's new in v9.2.0?
 
+- **Sovereignty Convergence**: Root↔Public codebase unification
+- **CVE-2025-69872 Patch**: DSPy DiskCache security mitigation
+- **Semantic Cache**: Production-grade LRU with disk persistence + cosine matching
 - **Agentic RAG v2**: Multi-query decomposition + validation pipeline
-- **Heartbeat**: Auto-indexes file changes (watchdog daemon)
-- **Daily Briefing Agent**: RSS → AI synthesis → morning briefing
-- **Self-Optimization**: Weekly meta-analysis of your session patterns
-- **Shower Thought Capture**: Zero-friction CLI idea capture
-- **9 MCP Tools**: Up from 8 (added `agentic_search`)
+- **Governance Engine v2**: Portable with injectable `state_dir` + backward compatibility
+- **8 New Modules**: `security`, `diagnostic_relay`, `shutdown`, `cli/`, `heartbeat`, `agentic_search`, `__main__`, `schema.sql`
+- **9 MCP Tools**: Added `agentic_search` tool
+- **Debug Log Redaction**: Permission audit logs no longer expose sensitive metadata
+- **FlashRank Reranking**: Local cross-encoder for result quality

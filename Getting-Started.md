@@ -2,7 +2,7 @@
 
 Boot your own AI Operating System in 5 minutes.
 
-*Last Updated: 2026-02-12 · v8.5.0*
+*Last Updated: 2026-02-17 · v9.2.0*
 
 ---
 
@@ -27,7 +27,14 @@ git clone https://github.com/winstonkoh87/Athena-Public.git MyAgent
 cd MyAgent
 ```
 
-### Step 2: Open in your AI IDE
+### Step 2: Install the SDK
+
+```bash
+pip install -e .
+athena check    # Verify installation
+```
+
+### Step 3: Open in your AI IDE
 
 - Open `MyAgent` in [Antigravity](https://antigravity.google/), Cursor, or VS Code
 - Type `/start` to boot your agent
@@ -71,11 +78,12 @@ SUPABASE_KEY="your_supabase_anon_key"
 ```bash
 athena                    # Boot session
 athena init .             # Initialize workspace in current directory
+athena init --here        # Same as above (alias)
 athena init --ide cursor  # Init with IDE-specific config
 athena check              # Run system health check
 athena save "summary"     # Quicksave checkpoint
 athena --end              # Close session and save
-athena --version          # Show version
+athena --version          # Show version (v9.2.0)
 athena --help             # Show all commands
 ```
 

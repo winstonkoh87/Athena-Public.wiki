@@ -3,7 +3,7 @@
 > **The Linux for AI Agents**
 > Sovereign. Bounded. Bionic.
 
-*Last Updated: 2026-02-16 · v8.6.0*
+*Last Updated: 2026-02-17 · v9.2.0*
 
 Athena is not an AI Agent. It is the **Operating System** they run on.
 
@@ -44,6 +44,8 @@ Just as Linux provides the kernel, file system, and permissions for applications
 ```bash
 git clone https://github.com/winstonkoh87/Athena-Public.git MyAgent
 cd MyAgent
+pip install -e .
+athena check              # Verify installation
 # Open in Antigravity, Cursor, or VS Code → type /start
 ```
 

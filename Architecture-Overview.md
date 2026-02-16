@@ -2,7 +2,7 @@
 
 Athena is the **Operating System for AI Agents** — a Hybrid RAG system that keeps your data locally (Markdown) and syncs to the cloud (Supabase) for fast semantic retrieval.
 
-*Last Updated: 2026-02-12 · v8.5.0*
+*Last Updated: 2026-02-17 · v9.2.0*
 
 ---
 
@@ -90,7 +90,7 @@ graph TD
     end
 
     subgraph Intelligence ["AI Models"]
-        Gemini["Gemini 3 Pro"]
+        Gemini["Gemini Pro"]
         Claude["Claude Opus"]
     end
 
@@ -104,7 +104,7 @@ graph TD
 
 ---
 
-## 🔌 MCP Server (v8.5.0)
+## 🔌 MCP Server (v9.2.0)
 
 9 tools + 2 resources via [Model Context Protocol](https://modelcontextprotocol.io/). Dual transport (stdio + SSE).
 
@@ -127,7 +127,8 @@ graph TD
 1. **Semantic Search**: Finds conceptually similar documents via embeddings.
 2. **Keyword Search (BM25)**: Finds exact matches.
 3. **Reciprocal Rank Fusion (RRF)**: Combines semantic and keyword results.
-4. **Agentic Validation** (v8.5.0): Cosine similarity validation filters low-confidence results.
+4. **Agentic Validation** (v9.2.0): Cosine similarity validation filters low-confidence results.
+5. **Semantic Cache**: LRU cache with disk persistence and cosine matching for repeat queries.
 
 > **Result**: Athena finds the *meaning*, not just the word.
 
@@ -137,11 +138,12 @@ graph TD
 
 | Component | Choice | Rationale |
 | :--- | :--- | :--- |
-| **CLI** | `athena-cli` (pip) | One-command setup. |
+| **SDK** | `athena` Python package (v9.2.0) | Core search, reranking, memory. |
 | **Orchestrator** | Google Antigravity | Integrated agentic IDE environment. |
 | **Language** | Python 3.10+ | Standard for AI/ML engineering. |
 | **Vector DB** | Supabase (pgvector) | Open-source, SQL-compatible, scale-to-zero. |
 | **Embeddings** | `text-embedding-004` | Google's latest model (768-dim). |
+| **Reranking** | FlashRank | Local, fast cross-encoder reranking. |
 | **Memory Format** | Markdown (.md) | Future-proof, vendor-neutral, human-readable. |
 | **File Watcher** | `watchdog` | Auto-index on file change (Heartbeat). |
 | **Scheduling** | `launchd` | macOS daemon for Daily Briefing, Self-Optimize. |

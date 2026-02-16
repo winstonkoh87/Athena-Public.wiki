@@ -2,13 +2,13 @@
 
 Athena uses a "Slash Command" interface to trigger complex agentic behaviors. These commands are defined in `.agent/workflows/`.
 
-*Last Updated: 2026-02-05*
+*Last Updated: 2026-02-17 · v9.2.0*
 
 ---
 
 ## 🖥️ CLI Commands
 
-> **New in v1.6.0**: Global CLI for managing your Athena workspace.
+> **`athena` CLI**: Global CLI for managing your Athena workspace.
 
 ```bash
 athena                    # Boot session
@@ -18,7 +18,7 @@ athena init --ide cursor  # Init with IDE-specific config
 athena check              # Run system health check
 athena save "summary"     # Quicksave checkpoint
 athena --end              # Close session and save
-athena --version          # Show version
+athena --version          # Show version (v9.2.0)
 athena --help             # Show all commands
 ```
 
@@ -94,5 +94,7 @@ Protocols are "Standard Operating Procedures" for the AI. You can invoke them by
 - **Protocol 168**: Project State Management
 - **Protocol 242**: Latent Cluster Activation
 - **Protocol 41**: Adaptive Response Mode
+- **Protocol 409**: Parallel Worktree Orchestration
+- **Protocol 414**: IDE Bridge ACP Adapter
 
 *See `examples/protocols/` in the repo for the full registry.*
