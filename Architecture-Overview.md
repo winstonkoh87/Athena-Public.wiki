@@ -1,36 +1,36 @@
 # 🏗️ Architecture Overview
 
-Athena is the **Operating System for AI Agents** — a Hybrid RAG system that keeps your data locally (Markdown) and syncs to the cloud (Supabase) for fast semantic retrieval.
+Athena is the **Operating System for AI Agents** — a Hybrid RAG system that keeps your data locally (Markdown) and optionally syncs to the cloud (Supabase) for fast semantic retrieval.
 
-*Last Updated: 2026-02-17 · v9.2.0*
+*Last Updated: 2026-02-21 · v9.2.1*
 
 ---
 
 ## 🧠 The OS Analogy
 
-> **Athena is not just a coding assistant. It is the infrastructure that gives AI agents state, time-awareness, and self-correction.**
+> **Athena is not a coding assistant. It is the infrastructure that gives AI agents state, time-awareness, and self-correction.**
 
 | OS Layer | Linux | Athena |
 |----------|-------|--------|
 | **Kernel** | Hardware abstraction | Memory persistence + retrieval (VectorRAG, Supabase) |
-| **File System** | ext4, NTFS | Canonical Memory, Session Logs, Tag Index |
-| **Process Mgmt** | cron, systemd | Heartbeat, Daily Briefing, Self-Optimization (launchd) |
-| **Shell / CLI** | bash, zsh | MCP Tool Server, `/start`, `/end`, `think` |
-| **Permissions** | chmod, users/groups | 4-level Permissioning Layer, Secret Mode |
-| **Package Manager** | apt, yum | Protocols, Skills, Workflows |
+| **File System** | ext4, NTFS | Markdown files, session logs, tag index |
+| **Scheduler** | cron, systemd | Heartbeat daemon, daily briefing, auto-indexing |
+| **Shell** | bash, zsh | MCP Tool Server, `/start`, `/end`, `/think` |
+| **Permissions** | chmod, users/groups | 4-level capability tokens + Secret Mode |
+| **Package Manager** | apt, yum | Protocols, skills, workflows |
 
 ---
 
 ## 🏛️ The Hub Architecture
 
-Athena is a central workspace for your projects, knowledge, and decisions.
+Athena is a central brain that connects to external project folders.
 
 ```mermaid
 graph TD
     subgraph "Your Desktop"
-        WORK["📁 Work"]
-        WEALTH["📁 Wealth"]
-        HEALTH["📁 Health"]
+        CLIENT_A["📁 Client-A"]
+        CLIENT_B["📁 Client-B"]
+        SIDE["📁 Side Project"]
     end
 
     subgraph "The OS"
@@ -44,9 +44,9 @@ graph TD
 
     USER --> IDE
     IDE <--> ATHENA
-    ATHENA <-.-> WORK
-    ATHENA <-.-> WEALTH
-    ATHENA <-.-> HEALTH
+    ATHENA <-.-> CLIENT_A
+    ATHENA <-.-> CLIENT_B
+    ATHENA <-.-> SIDE
 
     style ATHENA fill:#16a34a,stroke:#333,stroke-width:2px
     style IDE fill:#2563eb,stroke:#333,stroke-width:2px
@@ -55,27 +55,28 @@ graph TD
 | Component | Role |
 |-----------|------|
 | **Athena** | The OS — memory, scheduling, governance |
-| **External Folders** | The Body — raw files, documents |
+| **External Folders** | The Body — client projects, side projects |
 | **Agentic IDE** | The Nervous System — compute & interface |
 
-### Which Structure Should You Use?
+### Workspace Modes
 
-| Approach | Description | Best For |
-|----------|-------------|----------|
-| **Nested (Recommended)** | Work/Wealth/Health folders **inside** your Athena folder | **New users**. Zero config. |
-| **Separated (Advanced)** | Folders live **outside** Athena, connected via symlinks | **Power users**. Cleaner desktop. |
+| Mode | Setup | Best For |
+|:-----|:------|:---------|
+| **Standalone (Recommended)** | Open `Athena/` as your workspace | Personal brain, all-in-one users |
+| **Multi-Root (Sidecar)** | Open your project → add `Athena/` folder | Devs with existing repos |
+| **Nested** | Drop your project inside `Athena/` | Quick prototypes |
 
-> **💡 Tip**: Start nested, graduate to separated.
+> **Tip**: Start with **Standalone**. Graduate to Multi-Root when you need your project visible in the same window.
 
 ---
 
-## 🧩 System Manifest
+## 🧩 System Layers
 
 Three primary layers:
 
 1. **The Soul (`.framework/`)**: Immutable laws, identity core, operating principles.
-2. **The Brain (`.context/`)**: Long-term memory, project state, user profile.
-3. **The Hands (`.agent/`)**: Executable scripts, tools, protocols.
+2. **The Brain (`.context/`)**: Long-term memory — session logs, case studies, user profile, active context.
+3. **The Hands (`.agent/`)**: Executable scripts, tools, protocols, workflows.
 
 ```mermaid
 graph TD
@@ -85,13 +86,13 @@ graph TD
         Agent[".agent<br/>(Scripts & Tools)"]
     end
 
-    subgraph Cloud_Infrastructure ["Cloud: Supabase"]
+    subgraph Cloud_Infrastructure ["Cloud: Supabase (Optional)"]
         VectorDB[("pgvector<br/>Embeddings")]
     end
 
-    subgraph Intelligence ["AI Models"]
-        Gemini["Gemini Pro"]
-        Claude["Claude Opus"]
+    subgraph Intelligence ["AI Models (Any)"]
+        Gemini["Gemini 3 Pro"]
+        Claude["Claude Opus 4.6"]
     end
 
     Agent -->|Reads| Framework
@@ -104,7 +105,7 @@ graph TD
 
 ---
 
-## 🔌 MCP Server (v9.2.0)
+## 🔌 MCP Server (v9.2.1)
 
 9 tools + 2 resources via [Model Context Protocol](https://modelcontextprotocol.io/). Dual transport (stdio + SSE).
 
@@ -124,11 +125,15 @@ graph TD
 
 ## ⚡ The Retrieval Pipeline (Hybrid RAG)
 
-1. **Semantic Search**: Finds conceptually similar documents via embeddings.
-2. **Keyword Search (BM25)**: Finds exact matches.
-3. **Reciprocal Rank Fusion (RRF)**: Combines semantic and keyword results.
-4. **Agentic Validation** (v9.2.0): Cosine similarity validation filters low-confidence results.
-5. **Semantic Cache**: LRU cache with disk persistence and cosine matching for repeat queries.
+Five sources fused via Reciprocal Rank Fusion (RRF):
+
+1. **Canonical Search**: Exact filename and path matching.
+2. **Semantic Search**: Finds conceptually similar documents via embeddings.
+3. **Keyword Search (BM25)**: Finds exact text matches.
+4. **GraphRAG**: Knowledge graph traversal (entities + relationships).
+5. **Tag Index**: Metadata-based lookup across 8,000+ tags.
+
+Results are reranked using **FlashRank** (lightweight cross-encoder) and scored by **CognitiveRouter** (adaptive latency by query complexity).
 
 > **Result**: Athena finds the *meaning*, not just the word.
 
@@ -136,14 +141,15 @@ graph TD
 
 ## 🛠️ Tech Stack
 
-| Component | Choice | Rationale |
-| :--- | :--- | :--- |
-| **SDK** | `athena` Python package (v9.2.0) | Core search, reranking, memory. |
-| **Orchestrator** | Google Antigravity | Integrated agentic IDE environment. |
-| **Language** | Python 3.10+ | Standard for AI/ML engineering. |
-| **Vector DB** | Supabase (pgvector) | Open-source, SQL-compatible, scale-to-zero. |
-| **Embeddings** | `text-embedding-004` | Google's latest model (768-dim). |
-| **Reranking** | FlashRank | Local, fast cross-encoder reranking. |
-| **Memory Format** | Markdown (.md) | Future-proof, vendor-neutral, human-readable. |
-| **File Watcher** | `watchdog` | Auto-index on file change (Heartbeat). |
-| **Scheduling** | `launchd` | macOS daemon for Daily Briefing, Self-Optimize. |
+| Layer | Technology | Purpose |
+|:------|:----------|:--------|
+| **SDK** | `athena` Python package (v9.2.1) | Core search, reranking, memory |
+| **Reasoning** | Claude Opus (primary) | Main reasoning engine |
+| **Optimization** | DSPy | Prompt optimization & self-correction |
+| **Reranking** | FlashRank | Lightweight cross-encoder RRF |
+| **IDE / Agent** | Claude Code, Antigravity, Cursor, VS Code | Agentic development environment |
+| **Embeddings** | `text-embedding-004` (768-dim) | Google embedding model |
+| **GraphRAG** | NetworkX + Leiden + ChromaDB | Knowledge graph |
+| **Memory** | Supabase + pgvector / local ChromaDB | Vector database |
+| **Routing** | CognitiveRouter | Adaptive latency by query complexity |
+| **File Watcher** | Watchdog (event-driven) | Auto-index on file change |

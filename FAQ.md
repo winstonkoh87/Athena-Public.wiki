@@ -1,42 +1,44 @@
 # ❓ Frequently Asked Questions
 
-*Last Updated: 2026-02-17 · v9.2.0*
+*Last Updated: 2026-02-21 · v9.2.1*
 
 ---
 
 ### 💰 Is this free?
 
-**Yes.** Athena is open-source (MIT License).
-You provide your own API keys for the LLMs and Vector Database.
+**Yes.** Athena is open-source (MIT License). The only cost is your AI subscription — the LLM that reads your Athena workspace.
 
-- **Gemini**: Free tier available (AI Studio).
-- **Supabase**: Free tier is sufficient for personal use.
+| Tier | Example Plans | Cost (USD) |
+|:-----|:-------------|:-----------|
+| **Entry** | Claude Pro · Google AI Pro | ~$20/mo |
+| **Power** | Claude Max 20× · Google AI Ultra | $200–250/mo |
+
+**Start with $20/month.** That covers the vast majority of use cases.
 
 ### 🚀 How do I install it?
 
 ```bash
 git clone https://github.com/winstonkoh87/Athena-Public.git MyAgent
 cd MyAgent
-pip install -e .
-athena check    # Verify installation
 # Open in Antigravity, Cursor, or VS Code → type /start
 ```
 
 Or use [GitHub Codespaces](https://codespaces.new/winstonkoh87/Athena-Public) for zero-setup.
 
-### 🤖 How is this different from ChatGPT / Claude?
+See the [Getting Started](Getting-Started) page for full details.
+
+### 🤖 How is this different from ChatGPT / Claude Memory?
 
 **You're confusing RAM with a Hard Drive.**
 
-- **ChatGPT/Claude**: Context window tricks — fast but fragile. They get wiped, compressed, or hallucinated away.
-- **Athena**: A persistent OS. Your data lives in local Markdown files. It remembers because it *wrote a file to disk* in Session 42. Switch models tomorrow — your memory stays.
-
-| | SaaS Memory | Athena OS |
-|---|---|---|
+| | SaaS Memory (ChatGPT/Claude) | **Athena** |
+|:--|:---|:---|
 | **Ownership** | Rented (Vendor Lock-in) | **Owned (Local Files)** |
 | **Lifespan** | Until session/project deleted | **Forever (Git Versioned)** |
 | **Structure** | Opaque Blob | **Structured Knowledge Graph** |
-| **Agency** | ZERO (Waits for you) | **Bounded Autonomy (Heartbeat, Cron)** |
+| **Search** | Basic keyword | **Hybrid RAG (5 sources + RRF fusion)** |
+| **Portability** | Locked to one platform | **Model-agnostic, IDE-agnostic** |
+| **Agency** | Zero (waits for you) | **Bounded Autonomy (Heartbeat, Cron)** |
 
 ### 🔒 Is my data private?
 
@@ -48,26 +50,36 @@ Or use [GitHub Codespaces](https://codespaces.new/winstonkoh87/Athena-Public) fo
 
 ### 🧠 Can I use other models (OpenAI, Llama)?
 
-Athena is model-agnostic by design. It's optimized for **Gemini Pro** and **Claude Opus** because of their large context windows, but the memory layer works with any LLM. That's the point — *own the state, rent the intelligence*.
+Athena is model-agnostic by design. It's optimized for **Gemini 3 Pro** and **Claude Opus 4.6** because of their large context windows, but the memory layer works with any LLM. That's the point — *own the state, rent the intelligence*.
 
 ### 📉 Does it hallucinate?
 
-All LLMs hallucinate. Athena minimizes this via **Hybrid RAG** (Retrieval Augmented Generation) — forcing the model to read *your own notes* before answering. Agentic Search adds cosine validation to filter low-confidence results, and the Semantic Cache avoids redundant retrievals.
+All LLMs hallucinate. Athena minimizes this via **Hybrid RAG** — forcing the model to read *your own notes* before answering. Agentic Search adds cosine validation to filter low-confidence results. Five retrieval sources (Canonical, Semantic, BM25, GraphRAG, Tags) are fused via RRF for robust recall.
 
-### 📁 Should I put my life data inside or outside the Athena folder?
+### ❓ Won't this eat my subscription tokens?
 
-**Start nested (inside), graduate to separated (outside) later.**
+**No.** The 10K boot cost is per **context window** (5% of one session), not per subscription. Your subscription limits are based on **message count**, not token count — whether you send a 10K or 200K message, it counts as one message.
 
-See [Architecture Overview](Architecture-Overview#which-structure-should-you-use) for details.
+| User Type | Plan | Sessions/Day | Verdict |
+|:----------|:-----|:-------------|:--------|
+| **Casual** | Pro ($20/mo) | 1–2 | ✅ 95% of context stays free |
+| **Daily Driver** | Max 5× ($100/mo) | 3–5 | ✅ Each session is independent |
+| **Power User** | Max 20× ($200/mo) | 10+ parallel | ✅ Multiple agents, multiple projects |
 
-### 🏗️ What's new in v9.2.0?
+### 📁 Should I put my project inside or outside the Athena folder?
 
-- **Sovereignty Convergence**: Root↔Public codebase unification
-- **CVE-2025-69872 Patch**: DSPy DiskCache security mitigation
-- **Semantic Cache**: Production-grade LRU with disk persistence + cosine matching
-- **Agentic RAG v2**: Multi-query decomposition + validation pipeline
-- **Governance Engine v2**: Portable with injectable `state_dir` + backward compatibility
-- **8 New Modules**: `security`, `diagnostic_relay`, `shutdown`, `cli/`, `heartbeat`, `agentic_search`, `__main__`, `schema.sql`
-- **9 MCP Tools**: Added `agentic_search` tool
-- **Debug Log Redaction**: Permission audit logs no longer expose sensitive metadata
-- **FlashRank Reranking**: Local cross-encoder for result quality
+**Start with Standalone** (Athena as its own workspace). If you need both visible, use **Multi-Root (Sidecar)**.
+
+See [Architecture Overview — Workspace Modes](Architecture-Overview#workspace-modes) for details.
+
+### 🔄 What IDE should I use?
+
+Athena works with any agent that can read Markdown files. For first-class integrations with `athena init`:
+
+- **Claude Code** — `athena init --ide claude`
+- **Antigravity** — `athena init --ide antigravity`
+- **Cursor** — `athena init --ide cursor`
+- **Gemini CLI** — `athena init --ide gemini`
+- **VS Code + Copilot** — `athena init --ide vscode`
+
+See the [full compatibility guide](https://github.com/winstonkoh87/Athena-Public/blob/main/docs/COMPATIBLE_IDES.md).

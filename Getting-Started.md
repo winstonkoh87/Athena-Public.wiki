@@ -2,11 +2,11 @@
 
 Boot your own AI Operating System in 5 minutes.
 
-*Last Updated: 2026-02-17 · v9.2.0*
+*Last Updated: 2026-02-21 · v9.2.1*
 
 ---
 
-## Option A: Cloud Factory (Fastest — Zero Setup)
+## Option A: Cloud (Fastest — Zero Setup)
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/winstonkoh87/Athena-Public)
 
@@ -27,65 +27,91 @@ git clone https://github.com/winstonkoh87/Athena-Public.git MyAgent
 cd MyAgent
 ```
 
-### Step 2: Install the SDK
+### Step 2: Open in your AI IDE
+
+| IDE | How to Init |
+|:----|:------------|
+| [Claude Code](https://docs.anthropic.com/en/docs/claude-code) | `athena init --ide claude` |
+| [Antigravity](https://antigravity.google/) | `athena init --ide antigravity` |
+| [Cursor](https://cursor.com) | `athena init --ide cursor` |
+| [Gemini CLI](https://github.com/google-gemini/gemini-cli) | `athena init --ide gemini` |
+| [VS Code + Copilot](https://code.visualstudio.com/) | `athena init --ide vscode` |
+
+Or just open the folder and type `/start` — no init required for basic use.
+
+### Step 3: Run the interview
+
+Type `/brief interview` on your first session. Athena asks about **you** — name, goals, decision style, blind spots — and builds a personal profile that makes every future session compound.
+
+> **Everything stays local.** Your profile is stored as a Markdown file on your machine (`user_profile.md`). No cloud. No tracking.
+
+---
+
+## Workspace Modes
+
+Athena is your **Brain**. Your project is the **Body**. They don't need to live in the same place.
+
+| Mode | Setup | Best For |
+|:-----|:------|:---------|
+| **Standalone** | Open `Athena/` as your workspace | Personal brain, all-in-one users |
+| **Multi-Root (Sidecar)** | `File → Add Folder to Workspace` → select `Athena/` | Devs with existing repos |
+| **Nested** | Drop your project folder inside `Athena/` | Quick prototypes, small projects |
+
+**Recommendation**: Start with **Standalone**. If you need your project visible in the same window, use **Multi-Root**.
+
+---
+
+## CLI Commands
 
 ```bash
-pip install -e .
-athena check    # Verify installation
-```
-
-### Step 3: Open in your AI IDE
-
-- Open `MyAgent` in [Antigravity](https://antigravity.google/), Cursor, or VS Code
-- Type `/start` to boot your agent
-- Work with your agent
-- Type `/end` to save the session
-
-> The folder structure (`.agent/`, `.context/`, `.framework/`) is already set up. That's it.
-
----
-
-## Option C: Clone & Explore (Full Reference)
-
-| Step | Action |
-|------|--------|
-| **1** | **[Download Antigravity](https://antigravity.google/)** — Install the IDE |
-| **2** | **Clone this repo** — `git clone https://github.com/winstonkoh87/Athena-Public` |
-| **3** | **Open the folder** — Open in Antigravity as a workspace |
-| **4** | **Ask the AI: "What should I do next?"** — It reads the repo and guides you |
-| **5** | **Start building** — `/start` to boot, work, then `/end` to save |
-
----
-
-## Prerequisites (Optional Cloud Features)
-
-- **Python 3.10+** (3.13 recommended)
-- **Supabase Account** (Free tier, for cloud vector search)
-- **API Keys**: Google Gemini or Anthropic Claude
-
-Edit `.env` and add your keys:
-
-```ini
-GOOGLE_API_KEY="your_gemini_key"
-SUPABASE_URL="your_supabase_url"
-SUPABASE_KEY="your_supabase_anon_key"
+pip install -e .              # Install SDK
+athena                        # Boot session
+athena init .                 # Initialize workspace in current directory
+athena init --ide claude      # Init with Claude Code agents + CLAUDE.md
+athena check                  # Basic health check
+athena doctor                 # Full 15-check system diagnostics
+athena doctor --fix           # Auto-repair fixable issues
+athena save "summary"         # Quicksave checkpoint
+athena --end                  # Close session and save
+athena --version              # Show version (v9.2.1)
 ```
 
 ---
 
-## CLI Commands Reference
+## Prerequisites (Optional)
+
+The quickstart needs **zero configuration**. These are only needed for advanced cloud features:
 
 ```bash
-athena                    # Boot session
-athena init .             # Initialize workspace in current directory
-athena init --here        # Same as above (alias)
-athena init --ide cursor  # Init with IDE-specific config
-athena check              # Run system health check
-athena save "summary"     # Quicksave checkpoint
-athena --end              # Close session and save
-athena --version          # Show version (v9.2.0)
-athena --help             # Show all commands
+# Required for cloud features
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_ANON_KEY=your-anon-key
+
+# Optional (for multi-model validation)
+ANTHROPIC_API_KEY=your-anthropic-key
+GOOGLE_API_KEY=your-google-api-key
+OPENAI_API_KEY=your-openai-key
 ```
+
+```bash
+cp .env.example .env
+# Add your keys
+```
+
+---
+
+## Import Existing Data
+
+Athena's memory is just Markdown files. Any text you can export becomes part of your memory:
+
+| Source | How to Import |
+|:-------|:-------------|
+| **ChatGPT** | Settings → Data Controls → Export → Copy `.md` files into `.context/memories/imports/` |
+| **Gemini** | [Google Takeout](https://takeout.google.com/) → Select "Gemini Apps" → Extract into `.context/memories/imports/` |
+| **Claude** | Settings → Export Data → Copy transcripts into `.context/memories/imports/` |
+| **Any Markdown** | Drop `.md` files into `.context/memories/` — indexed on next `/start` |
+
+After importing, run `athena check` to verify files are detected.
 
 ---
 
@@ -93,4 +119,5 @@ athena --help             # Show all commands
 
 - Try the **[Workflow Reference](Workflow-Reference)** for advanced commands.
 - Read the **[Architecture Overview](Architecture-Overview)** to understand the OS layers.
-- Explore the **[FAQ](FAQ)** for common questions.
+- Explore the **[Use Cases](Use-Cases)** to see what Athena can do.
+- Check the **[FAQ](FAQ)** for common questions.

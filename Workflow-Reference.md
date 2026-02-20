@@ -1,25 +1,26 @@
 # ⚡ Workflow Reference
 
-Athena uses a "Slash Command" interface to trigger complex agentic behaviors. These commands are defined in `.agent/workflows/`.
+Athena uses a "Slash Command" interface to trigger complex agentic behaviors. These commands are defined in `.agent/workflows/`. There are **48 workflows** available.
 
-*Last Updated: 2026-02-17 · v9.2.0*
+*Last Updated: 2026-02-21 · v9.2.1*
 
 ---
 
 ## 🖥️ CLI Commands
 
-> **`athena` CLI**: Global CLI for managing your Athena workspace.
-
 ```bash
-athena                    # Boot session
-athena init .             # Initialize workspace in current directory
-athena init --here        # Same as above (alias)
-athena init --ide cursor  # Init with IDE-specific config
-athena check              # Run system health check
-athena save "summary"     # Quicksave checkpoint
-athena --end              # Close session and save
-athena --version          # Show version (v9.2.0)
-athena --help             # Show all commands
+athena                        # Boot session
+athena init .                 # Initialize workspace in current directory
+athena init --ide claude      # Init with Claude Code agents + CLAUDE.md
+athena init --ide cursor      # Init with Cursor-specific config
+athena init --ide antigravity # Init with Antigravity config
+athena check                  # Basic health check
+athena doctor                 # Full 15-check system diagnostics
+athena doctor --fix           # Auto-repair fixable issues
+athena doctor --json          # Machine-readable output
+athena save "summary"         # Quicksave checkpoint
+athena --end                  # Close session and save
+athena --version              # Show version (v9.2.1)
 ```
 
 ---
@@ -30,13 +31,12 @@ athena --help             # Show all commands
 
 **What it does:**
 
-1. **Loads Core Identity**: Reads `.framework/v8.2-stable/modules/Core_Identity.md`.
-2. **Loads Project State**: Reads `.context/project_state.md`.
-3. **Priming**: Runs `boot.py` to fetch context from the *previous* session.
-4. **Ready**: hands control to you.
+1. **Loads Core Identity**: Reads your constitution, laws, and identity (~2K tokens).
+2. **Loads Context**: Reads user profile, product context, and active context.
+3. **Priming**: Runs `boot.py` — recalls last session, creates new session log, primes semantic memory.
+4. **Ready**: Confirms boot and hands control to you.
 
-**Usage:**
-Type `/start` at the beginning of any new chat thread.
+**Usage:** Type `/start` at the beginning of any new chat thread.
 
 ---
 
@@ -47,12 +47,12 @@ Type `/start` at the beginning of any new chat thread.
 **What it does:**
 
 1. **Summarize**: Generates a bulleted list of what was accomplished.
-2. **Extract**: Identifies new decisions, protocols, or debts.
-3. **File**: Writes a new session log to `.context/memories/session_logs/`.
-4. **Sync**: Pushes new memories to the Vector DB.
+2. **Extract**: Identifies new decisions, protocols, or technical debt.
+3. **File**: Writes a session log to `.context/memories/session_logs/`.
+4. **Sync**: Pushes new memories to the Vector DB (if configured).
+5. **Commit**: Optionally commits and pushes to GitHub.
 
-**Usage:**
-Type `/end` when you are done. *Never close a tab without ending.*
+**Usage:** Type `/end` when you are done. *Never close a session without ending.*
 
 ---
 
@@ -62,13 +62,25 @@ Type `/end` when you are done. *Never close a tab without ending.*
 
 **What it does:**
 
-1. **Escalation**: Switches the model to "Executive Mode."
-2. **Constraint Check**: Validates the request against the "Constraints Master" file.
-3. **Parallel Reasoning**: Explores 3 concurrent mental "tracks."
+1. **Escalation**: Switches to deep reasoning mode.
+2. **Constraint Check**: Validates against Core Identity laws.
+3. **Parallel Reasoning**: Explores 3 concurrent solution paths (Graph of Thoughts).
 4. **Synthesis**: Converges on the most robust answer.
 
-**Usage:**
-Use for architectural decisions, risk analysis, or complex coding tasks.
+**Usage:** Use for architectural decisions, risk analysis, or complex reasoning tasks.
+
+---
+
+## 🔬 `/research` (Deep Research Loop)
+
+> **Purpose**: Structured multi-source research with citation tracking.
+
+**What it does:**
+
+1. **Decompose**: Breaks the research question into sub-queries.
+2. **Search**: Runs queries across local memory, web, and knowledge graph.
+3. **Cross-validate**: Compares findings across sources.
+4. **Synthesize**: Produces cited output with confidence levels.
 
 ---
 
@@ -79,22 +91,40 @@ Use for architectural decisions, risk analysis, or complex coding tasks.
 **What it does:**
 
 1. **Audit**: Checks for orphaned files and broken links.
-2. **Sync**: Ensures Supabase and Local files are 1:1.
+2. **Sync**: Ensures cloud and local files are consistent.
 3. **Format**: Standardizes Markdown formatting.
 
-**Usage:**
-Run weekly or after a heavy coding sprint.
+**Usage:** Run weekly or after a heavy coding sprint.
+
+---
+
+## Core Workflows
+
+| Command | Purpose |
+|:--------|:--------|
+| `/start` | Boot session, load identity and context |
+| `/end` | Save session, sync memory, commit |
+| `/think` | Deep reasoning mode |
+| `/ultrathink` | Maximum depth + full context stack |
+| `/research` | Structured multi-source research |
+| `/refactor` | Workspace cleanup and audit |
+| `/brief interview` | Initial user profiling session |
+| `/save` | Quick checkpoint during session |
+
+> See [WORKFLOWS.md](https://github.com/winstonkoh87/Athena-Public/blob/main/docs/WORKFLOWS.md) in the repo for the full list of all 48 commands.
 
 ---
 
 ## 🛡️ Protocol Usage
 
-Protocols are "Standard Operating Procedures" for the AI. You can invoke them by ID.
+Protocols are reusable decision frameworks — "Standard Operating Procedures" for the AI. There are **120+ protocols** across 13 categories.
 
-- **Protocol 168**: Project State Management
-- **Protocol 242**: Latent Cluster Activation
-- **Protocol 41**: Adaptive Response Mode
-- **Protocol 409**: Parallel Worktree Orchestration
-- **Protocol 414**: IDE Bridge ACP Adapter
+| Category | Examples |
+|:---------|:---------|
+| **Decision** | Graph of Thoughts, Skeptic Gate, Base Rate Audit |
+| **Safety** | Risk of Ruin (Law #1), Constraints Master |
+| **Research** | Cyborg Methodology, Deep Research Loop |
+| **Strategy** | Min-Max Optimization, Red Team v4 |
+| **Meta** | Ultimate Auditor, Silent Validator |
 
-*See `examples/protocols/` in the repo for the full registry.*
+> See [`examples/protocols/`](https://github.com/winstonkoh87/Athena-Public/tree/main/examples/protocols) in the repo for the full registry.
