@@ -1,6 +1,6 @@
 # ❓ Frequently Asked Questions
 
-*Last Updated: 2026-02-21 · v9.2.1*
+*Last Updated: 2026-02-25 · v9.2.4*
 
 ---
 
@@ -81,5 +81,15 @@ Athena works with any agent that can read Markdown files. For first-class integr
 - **Cursor** — `athena init --ide cursor`
 - **Gemini CLI** — `athena init --ide gemini`
 - **VS Code + Copilot** — `athena init --ide vscode`
+- **Kilo Code** — `athena init --ide kilocode`
+- **Roo Code** — `athena init --ide roocode`
 
 See the [full compatibility guide](https://github.com/winstonkoh87/Athena-Public/blob/main/docs/COMPATIBLE_IDES.md).
+
+### 🎨 How do I customize the AI's personality?
+
+Edit `.framework/v8.2-stable/modules/Core_Identity.md`. This file contains the **Laws** (non-negotiable rules), **Committee Seats** (reasoning perspectives), and **reasoning standards** that shape how Athena thinks and responds. Look for `[CUSTOMIZE]` markers to add your own rules.
+
+For output formatting preferences, edit `.framework/v8.2-stable/modules/Output_Standards.md`.
+
+See the [.framework README](https://github.com/winstonkoh87/Athena-Public/blob/main/.framework/README.md) for a guide.

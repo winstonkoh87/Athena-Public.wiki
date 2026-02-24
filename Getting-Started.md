@@ -2,7 +2,7 @@
 
 Boot your own AI Operating System in 5 minutes.
 
-*Last Updated: 2026-02-21 · v9.2.1*
+*Last Updated: 2026-02-25 · v9.2.4*
 
 ---
 
@@ -36,6 +36,8 @@ cd MyAgent
 | [Cursor](https://cursor.com) | `athena init --ide cursor` |
 | [Gemini CLI](https://github.com/google-gemini/gemini-cli) | `athena init --ide gemini` |
 | [VS Code + Copilot](https://code.visualstudio.com/) | `athena init --ide vscode` |
+| [Kilo Code](https://kilocode.ai/) | `athena init --ide kilocode` |
+| [Roo Code](https://roocode.com/) | `athena init --ide roocode` |
 
 Or just open the folder and type `/start` — no init required for basic use.
 
@@ -44,6 +46,8 @@ Or just open the folder and type `/start` — no init required for basic use.
 Type `/brief interview` on your first session. Athena asks about **you** — name, goals, decision style, blind spots — and builds a personal profile that makes every future session compound.
 
 > **Everything stays local.** Your profile is stored as a Markdown file on your machine (`user_profile.md`). No cloud. No tracking.
+
+> See [Your First Session](https://github.com/winstonkoh87/Athena-Public/blob/main/docs/YOUR_FIRST_SESSION.md) for the full onboarding guide — including the guiding question that shapes your entire Athena experience.
 
 ---
 
@@ -119,5 +123,6 @@ After importing, run `athena check` to verify files are detected.
 
 - Try the **[Workflow Reference](Workflow-Reference)** for advanced commands.
 - Read the **[Architecture Overview](Architecture-Overview)** to understand the OS layers.
+- **Customize your AI's identity** — edit `.framework/v8.2-stable/modules/Core_Identity.md` to set your own laws and rules.
 - Explore the **[Use Cases](Use-Cases)** to see what Athena can do.
 - Check the **[FAQ](FAQ)** for common questions.
