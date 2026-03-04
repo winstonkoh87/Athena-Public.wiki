@@ -3,7 +3,7 @@
 > **The Linux OS for AI Agents**
 > Open Source · Sovereign · Model-Agnostic
 
-*Last Updated: 2026-02-27 · v9.2.8*
+*Last Updated: 2026-03-04 · v9.4.1*
 
 Athena is not an AI Agent. It is the **Operating System** they run on.
 
@@ -11,12 +11,14 @@ Just as Linux provides the kernel, file system, and permissions for applications
 
 | OS Layer | Linux | Athena |
 |----------|-------|--------|
-| **Kernel** | Hardware abstraction | Memory persistence + retrieval (VectorRAG, Supabase) |
+| **Kernel** | Hardware abstraction | Memory persistence + retrieval (Hybrid RAG, Supabase) |
 | **File System** | ext4, NTFS | Markdown files, session logs, tag index |
-| **Scheduler** | cron, systemd | Heartbeat daemon, daily briefing, auto-indexing |
+| **Scheduler** | cron, systemd | Heartbeat daemon, auto-indexing |
 | **Shell** | bash, zsh | MCP Tool Server, `/start`, `/end`, `/think` |
 | **Permissions** | chmod, users/groups | 4-level capability tokens + Secret Mode |
 | **Package Manager** | apt, yum | Protocols, skills, workflows |
+
+> *Athena also models itself after the human body: Atoms (rules) → Molecules (protocols) → Cells (skills) → Organs (clusters) → Organ Systems (cognitive systems) → Organism (Athena). See [Architecture](Architecture-Overview) for the full Biological Stack.*
 
 **You own the data** (Markdown files on your machine, git-versioned). You only **rent the intelligence** (LLM API calls). Switch models tomorrow and your memory stays exactly where it is.
 
@@ -42,7 +44,7 @@ Just as Linux provides the kernel, file system, and permissions for applications
 
 | Step | Action |
 |:-----|:-------|
-| **1. Get an IDE** | [Antigravity](https://antigravity.google/) · [Cursor](https://cursor.com) · [Kilo Code](https://kilocode.ai/) · [Roo Code](https://roocode.com/) · [Claude Code](https://docs.anthropic.com/en/docs/claude-code) |
+| **1. Get an IDE** | [Antigravity](https://antigravity.google/) · [Cursor](https://cursor.com) · [Claude Code](https://docs.anthropic.com/en/docs/claude-code) · [Gemini CLI](https://github.com/google-gemini/gemini-cli) · [Kilo Code](https://kilocode.ai/) · [Roo Code](https://roocode.com/) |
 | **2. Clone** | `git clone https://github.com/winstonkoh87/Athena-Public.git && cd Athena-Public` |
 | **3. Open & Type `/start`** | The AI reads the repo structure and boots |
 | **4. Type `/tutorial`** | Athena gives you a guided walkthrough and builds your personal profile |
@@ -70,5 +72,5 @@ Or use [GitHub Codespaces](https://codespaces.new/winstonkoh87/Athena-Public) fo
 ## 📊 Community
 
 - **1M+** Reddit Views · **#1 All-Time** on r/ChatGPT · **#2 All-Time** on r/GeminiAI
-- **125+** Protocols · **120+** Scripts · **50+** Slash Workflows
+- **115+** Protocols · **15** Cognitive Clusters · **8** Cognitive Systems · **50+** Slash Workflows
 - **MIT Licensed** · [Main Repository](https://github.com/winstonkoh87/Athena-Public)

@@ -2,7 +2,7 @@
 
 Athena is the **Operating System for AI Agents** — a Hybrid RAG system that keeps your data locally (Markdown) and optionally syncs to the cloud (Supabase) for fast semantic retrieval.
 
-*Last Updated: 2026-02-21 · v9.2.1*
+*Last Updated: 2026-03-04 · v9.4.1*
 
 ---
 
@@ -12,9 +12,9 @@ Athena is the **Operating System for AI Agents** — a Hybrid RAG system that ke
 
 | OS Layer | Linux | Athena |
 |----------|-------|--------|
-| **Kernel** | Hardware abstraction | Memory persistence + retrieval (VectorRAG, Supabase) |
+| **Kernel** | Hardware abstraction | Memory persistence + retrieval (Hybrid RAG, Supabase) |
 | **File System** | ext4, NTFS | Markdown files, session logs, tag index |
-| **Scheduler** | cron, systemd | Heartbeat daemon, daily briefing, auto-indexing |
+| **Scheduler** | cron, systemd | Heartbeat daemon, auto-indexing |
 | **Shell** | bash, zsh | MCP Tool Server, `/start`, `/end`, `/think` |
 | **Permissions** | chmod, users/groups | 4-level capability tokens + Secret Mode |
 | **Package Manager** | apt, yum | Protocols, skills, workflows |
@@ -78,6 +78,21 @@ Three primary layers:
 2. **The Brain (`.context/`)**: Long-term memory — session logs, case studies, user profile, active context.
 3. **The Hands (`.agent/`)**: Executable scripts, tools, protocols, workflows.
 
+### The Biological Stack (v9.4.0+)
+
+Athena also models itself after the human body — built bottom-up by the creator, used top-down by the user:
+
+| Biology | Athena | What It Does |
+|---------|--------|-------------|
+| Atom | Rule / Axiom | Smallest indivisible truth (`Law #1: No Irreversible Ruin`) |
+| Molecule | Protocol (`.md`) | Rules composed into a reusable procedure |
+| Cell | Skill | Self-contained executable unit |
+| Organ | Cognitive Cluster | Multi-skill unit for one cognitive domain (15 clusters) |
+| Organ System | Cognitive System | Multi-cluster orchestration for a human need archetype (8 systems) |
+| Organism | Athena | The complete synthetic intelligence |
+
+The **8 Cognitive Systems** (Survival, Life Decision, Trading, Social, Execution, Growth, Learning, Maintenance) are dispatched by an **Intent Classifier** (P508) that routes by *human need archetype*, not keywords. See [P507: Cognitive Systems](https://github.com/winstonkoh87/Athena-Public/blob/main/examples/protocols/architecture/507-cognitive-systems.md) for details.
+
 ```mermaid
 graph TD
     subgraph Local_Filesystem ["Local: Your Machine"]
@@ -105,7 +120,7 @@ graph TD
 
 ---
 
-## 🔌 MCP Server (v9.2.1)
+## 🔌 MCP Server (v9.4.1)
 
 9 tools + 2 resources via [Model Context Protocol](https://modelcontextprotocol.io/). Dual transport (stdio + SSE).
 
@@ -143,13 +158,12 @@ Results are reranked using **FlashRank** (lightweight cross-encoder) and scored 
 
 | Layer | Technology | Purpose |
 |:------|:----------|:--------|
-| **SDK** | `athena` Python package (v9.2.1) | Core search, reranking, memory |
-| **Reasoning** | Claude Opus (primary) | Main reasoning engine |
-| **Optimization** | DSPy | Prompt optimization & self-correction |
+| **SDK** | `athena` Python package (v9.4.1) | Core search, reranking, memory |
+| **Reasoning** | Gemini 3.1 Pro (High) / Claude Opus 4.6 (Thinking) | Multi-model reasoning |
 | **Reranking** | FlashRank | Lightweight cross-encoder RRF |
-| **IDE / Agent** | Claude Code, Antigravity, Cursor, VS Code | Agentic development environment |
+| **IDE / Agent** | Antigravity, Cursor, Claude Code, Gemini CLI, VS Code | Agentic development environment |
 | **Embeddings** | `text-embedding-004` (768-dim) | Google embedding model |
 | **GraphRAG** | NetworkX + Leiden + ChromaDB | Knowledge graph |
 | **Memory** | Supabase + pgvector / local ChromaDB | Vector database |
-| **Routing** | CognitiveRouter | Adaptive latency by query complexity |
+| **Routing** | Risk-Proportional Triple-Lock (SNIPER / STANDARD / ULTRA) | Adaptive latency by query complexity |
 | **File Watcher** | Watchdog (event-driven) | Auto-index on file change |
