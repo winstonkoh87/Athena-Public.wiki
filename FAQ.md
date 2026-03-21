@@ -85,7 +85,7 @@ Athena works with any agent that can read Markdown files. For first-class integr
 - **Kilo Code** — `athena init --ide kilocode`
 - **Roo Code** — `athena init --ide roocode`
 
-See the [full compatibility guide](https://github.com/winstonkoh87/Athena-Public/blob/main/docs/COMPATIBLE_IDES.md).
+See the [full compatibility guide](file:///Users/winstonkoh/Project Athena/docs/COMPATIBLE_IDES.md).
 
 ### 🎨 How do I customize the AI's personality?
 
@@ -93,4 +93,25 @@ Edit `.framework/v8.2-stable/modules/Core_Identity.md`. This file contains the *
 
 For output formatting preferences, edit `.framework/v8.2-stable/modules/Output_Standards.md`.
 
-See the [.framework README](https://github.com/winstonkoh87/Athena-Public/blob/main/.framework/README.md) for a guide.
+See the [.framework README](file:///Users/winstonkoh/Project Athena/README.md) for a guide.
+
+### 📈 Does Athena get better over time?
+
+**Yes — and not because the AI model improves.** Your empirical data compounds: revealed preferences, decision outcomes, blind spot patterns, calibrated frameworks. By Session 50, Athena's recommendations are tuned to how *you* actually think, not generic best practices.
+
+The mechanism is structural: every `/end` commit extracts decisions, patterns, and learnings into your memory bank. The next `/start` loads that accumulated intelligence. Simple loop, exponential results.
+
+See [The Compounding Effect](The-Compounding-Effect) for the full data science behind this.
+
+### 💾 How is this different from saving my chat history?
+
+**Saved chat history is raw data. Athena's session pipeline produces structured knowledge.**
+
+| | Chat Export | Athena `/end` |
+|:--|:---|:---|
+| **Format** | Raw transcript | Structured decisions, patterns, learnings |
+| **Searchable** | Ctrl+F text search | Hybrid RAG (semantic + keyword + graph) |
+| **Compounds** | No — each chat is isolated | Yes — each session builds on all previous |
+| **Portable** | Platform-dependent | Markdown files, model-agnostic |
+
+The difference is the same as raw satellite pixels vs. a processed occupancy analysis — same source data, but one produces actionable insight and the other is just noise.

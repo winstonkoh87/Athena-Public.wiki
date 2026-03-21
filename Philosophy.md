@@ -79,4 +79,18 @@ This is the core thesis: Athena's persistent memory and longitudinal context all
 
 ---
 
-> See [MANIFESTO.md](https://github.com/winstonkoh87/Athena-Public/blob/main/docs/MANIFESTO.md) for the full philosophy.
+## 7. Data Quality > Algorithm Quality
+
+> "The moat isn't the code. The moat is the sessions."
+
+The most sophisticated algorithm fed low-quality data produces garbage. The simplest algorithm fed high-quality data produces actionable insight. Athena is designed around this principle.
+
+Over time, Athena accumulates **empirical data** — your revealed preferences, decision outcomes, blind spot patterns, calibrated frameworks. This data is uniquely yours. It cannot be forked, copied, or replicated by anyone else.
+
+Open-source the algorithm. Keep the data. That's how you build an unfair advantage.
+
+> See [The Compounding Effect](The-Compounding-Effect) for the full data science behind this principle.
+
+---
+
+> See [MANIFESTO.md](file:///Users/winstonkoh/Project Athena/.framework/v8.2-stable/MANIFESTO.md) for the full philosophy.
