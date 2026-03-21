@@ -93,4 +93,4 @@ Open-source the algorithm. Keep the data. That's how you build an unfair advanta
 
 ---
 
-> See [MANIFESTO.md](file:///Users/winstonkoh/Project Athena/.framework/v8.2-stable/MANIFESTO.md) for the full philosophy.
+> See [MANIFESTO.md](https://github.com/winstonkoh87/Athena-Public/blob/main/.framework/v8.2-stable/MANIFESTO.md) for the full philosophy.
