@@ -3,7 +3,7 @@
 > **Most AI tools are stateless. Athena compounds.**
 > Every session makes the next one smarter — not because the model improved, but because **your data** did.
 
-*Last Updated: 2026-03-21 · v9.5.7*
+*Last Updated: 2026-03-22 · v9.5.7*
 
 ---
 
@@ -145,6 +145,27 @@ This is not a metaphor. Under most jurisdictions:
 Because Athena stores everything as **Markdown files on your machine, version-controlled by git**, you have complete ownership, portability, and auditability of your data. No vendor lock-in. No platform dependency. No data extraction risk.
 
 > **You own the data. You rent the intelligence. The data is the asset.**
+
+---
+
+## The Compute Arbitrage Window
+
+Right now, AI subscriptions are priced as **customer acquisition costs**, not margin-positive products. The platforms are buying your dependency.
+
+| Phase | Timeline | What Happens |
+|:------|:---------|:-------------|
+| **Land grab** (now) | 2024–2026 | Flat-rate subs priced to acquire users. $200/mo buys $2K–3K+ of API compute. |
+| **Consolidation** | 2027–2028 | Usage tiers, throttling, "fair use" caps. Power users get re-priced. |
+| **Maturity** | 2029+ | Market pricing. Compute priced at cost + margin. Arbitrage collapses. |
+
+This is the same cycle as every tech land grab: AWS free tier → usage pricing. Uber below-cost rides → surge pricing. Netflix $8/mo → $23/mo + ads tier.
+
+**Why this matters for compounding:** The earlier you start building coupling data, the more sessions you accumulate during the subsidy phase. By the time pricing normalises, you'll have hundreds of sessions of irreplaceable context — making the system valuable enough to justify whatever the new pricing becomes.
+
+The window to build cheaply is **right now**.
+
+> [!TIP]
+> On a flat-rate plan ($200/mo), the marginal cost of deeper thinking is $0 — so the cost of under-thinking always exceeds the cost of over-thinking. Use `/ultrastart` every session. Load all context. Burn every token. The pricing model of the underlying compute layer directly determines Athena's performance ceiling.
 
 ---
 
