@@ -2,7 +2,7 @@
 
 Boot your own AI Operating System in 5 minutes.
 
-*Last Updated: 2026-03-10 · v9.4.8*
+*Last Updated: 2026-04-05 · v9.6.6*
 
 ---
 
@@ -47,7 +47,7 @@ Type `/tutorial` on your first session. Athena walks you through everything — 
 
 > **Everything stays local.** Your profile is stored as a Markdown file on your machine (`user_profile.md`). No cloud. No tracking.
 
-> See [Your First Session](https://github.com/winstonkoh87/Athena-Public/blob/main/docs/YOUR_FIRST_SESSION.md) for the full onboarding guide — including the guiding question that shapes your entire Athena experience.
+> See [Your First Session](../docs/YOUR_FIRST_SESSION.md) for the full onboarding guide — including the guiding question that shapes your entire Athena experience.
 
 ---
 
@@ -77,7 +77,7 @@ athena doctor                 # Full 15-check system diagnostics
 athena doctor --fix           # Auto-repair fixable issues
 athena save "summary"         # Quicksave checkpoint
 athena --end                  # Close session and save
-athena --version              # Show version (v9.4.8)
+athena --version              # Show version (v9.6.6)
 ```
 
 ---

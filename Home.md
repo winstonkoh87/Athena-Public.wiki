@@ -3,7 +3,7 @@
 > **The Linux OS for AI Agents**
 > Open Source · Sovereign · Model-Agnostic
 
-*Last Updated: 2026-03-22 · v9.5.7*
+*Last Updated: 2026-04-05 · v9.6.6*
 
 Athena is not an AI Agent. It is the **Operating System** they run on.
 
@@ -21,22 +21,22 @@ Just as Linux provides the kernel, file system, and permissions for applications
 **You own the data** (Markdown files on your machine, git-versioned). You only **rent the intelligence** (LLM API calls). Switch models tomorrow and your memory stays exactly where it is.
 
 > [!TIP]
-> **Before you begin, ask yourself**: *"How do I want Athena to best help me in my daily life?"* — This is the guiding principle. Everything else exists to serve your answer. See [Your First Session](https://github.com/winstonkoh87/Athena-Public/blob/main/docs/YOUR_FIRST_SESSION.md) for the full guide.
+> **Before you begin, ask yourself**: *"How do I want Athena to best help me in my daily life?"* — This is the guiding principle. Everything else exists to serve your answer. See [Your First Session](../docs/YOUR_FIRST_SESSION.md) for the full guide.
 
 ---
-
-> Most AI tools are stateless. Athena compounds. Every session makes the next one smarter — not because the model improved, but because **your data** did. See **[The Compounding Effect](The-Compounding-Effect)** for the data science behind it.
 
 ## ⚡ The Core Loop
 
 ```
-/start → Work → /end → Repeat
+🟢 Lightweight:  Just chat → /end           (~2K tokens)
+🔴 Full Boot:    /start → Work → /end       (~10K tokens)
+⚫ Deep Boot:    /ultrastart → Work → /ultraend   (~20K tokens)
 ```
 
-1. **Boot (`/start`)**: Loads Core Identity (~10K tokens) and relevant context.
+1. **Boot (`/start` or `/ultrastart`)**: Loads Core Identity (2K–20K tokens depending on mode) and relevant context.
 2. **Work**: Collaborate with AI to solve problems. Every exchange auto-saves.
 3. **Commit (`/end`)**: Summarizes the session, extracts decisions, updates long-term memory.
-4. **Compounding**: Next boot starts *smarter*. By session 50, the output is calibrated to your revealed preferences — not generic advice. By session 100, it stops being generic and starts thinking like **you**.
+4. **Compounding**: Next boot starts *smarter*. By session 100, it stops being generic and starts thinking like **you**.
 
 ---
 
@@ -60,11 +60,11 @@ Or use [GitHub Codespaces](https://codespaces.new/winstonkoh87/Athena-Public) fo
 | Page | Description |
 |:-----|:------------|
 | **🚀 [Getting Started](Getting-Started)** | Installation, first boot, workspace modes, CLI commands |
-| **📖 [Your First Session](https://github.com/winstonkoh87/Athena-Public/blob/main/docs/YOUR_FIRST_SESSION.md)** | The intent-first onboarding guide |
+| **📖 [Your First Session](../docs/YOUR_FIRST_SESSION.md)** | The intent-first onboarding guide |
 | **🏗️ [Architecture](Architecture-Overview)** | OS layers, Hybrid RAG, MCP Server, Tech Stack |
-| **⚡ [Workflows](Workflow-Reference)** | `/start`, `/end`, `/think`, `/refactor` and 50+ commands |
+| **⚡ [Workflows](Workflow-Reference)** | `/start`, `/end`, `/think`, `/refactor` and 66+ commands |
 | **🎯 [Use Cases](Use-Cases)** | Decision-making, research, planning, meta-thinking |
-| **📈 [The Compounding Effect](The-Compounding-Effect)** | Why Athena gets better every session — the data science behind the moat |
+| **📈 [The Compounding Effect](The-Compounding-Effect)** | Why Athena gets smarter over time |
 | **🧠 [Philosophy](Philosophy)** | Own the state. Rent the intelligence. |
 | **❓ [FAQ](FAQ)** | Privacy, cost, models, and comparisons |
 
@@ -73,5 +73,5 @@ Or use [GitHub Codespaces](https://codespaces.new/winstonkoh87/Athena-Public) fo
 ## 📊 Community
 
 - **1M+** Reddit Views · **#1 All-Time** on r/ChatGPT · **#2 All-Time** on r/GeminiAI
-- **140+** Protocols · **580+** Scripts · **50+** Slash Workflows
+- **150+** Protocols · **540+** Scripts · **66+** Slash Workflows
 - **MIT Licensed** · [Main Repository](https://github.com/winstonkoh87/Athena-Public)

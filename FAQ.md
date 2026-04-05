@@ -1,6 +1,6 @@
 # ❓ Frequently Asked Questions
 
-*Last Updated: 2026-03-22 · v9.5.7*
+*Last Updated: 2026-04-05 · v9.6.6*
 
 ---
 
@@ -59,7 +59,7 @@ All LLMs hallucinate. Athena minimizes this via **Hybrid RAG** — forcing the m
 
 ### ❓ Won't this eat my subscription tokens?
 
-**No.** The 10K boot cost is per **context window** (5% of one session), not per subscription. Your subscription limits are based on **message count**, not token count — whether you send a 10K or 200K message, it counts as one message.
+**No.** The boot cost ranges from **2K–20K tokens** depending on session mode — that's per **context window** (1-10% of one session), not per subscription. Your subscription limits are based on **message count**, not token count — whether you send a 10K or 200K message, it counts as one message.
 
 | User Type | Plan | Sessions/Day | Verdict |
 |:----------|:-----|:-------------|:--------|
@@ -85,7 +85,7 @@ Athena works with any agent that can read Markdown files. For first-class integr
 - **Kilo Code** — `athena init --ide kilocode`
 - **Roo Code** — `athena init --ide roocode`
 
-See the [full compatibility guide](https://github.com/winstonkoh87/Athena-Public/blob/main/docs/COMPATIBLE_IDES.md).
+See the [full compatibility guide](../docs/COMPATIBLE_IDES.md).
 
 ### 🎨 How do I customize the AI's personality?
 
@@ -93,37 +93,4 @@ Edit `.framework/v8.2-stable/modules/Core_Identity.md`. This file contains the *
 
 For output formatting preferences, edit `.framework/v8.2-stable/modules/Output_Standards.md`.
 
-See the [framework README](https://github.com/winstonkoh87/Athena-Public/blob/main/README.md) for a guide.
-
-### 📈 Does Athena get better over time?
-
-**Yes — and not because the AI model improves.** Your empirical data compounds: revealed preferences, decision outcomes, blind spot patterns, calibrated frameworks. By Session 50, Athena's recommendations are tuned to how *you* actually think, not generic best practices.
-
-The mechanism is structural: every `/end` commit extracts decisions, patterns, and learnings into your memory bank. The next `/start` loads that accumulated intelligence. Simple loop, exponential results.
-
-See [The Compounding Effect](The-Compounding-Effect) for the full data science behind this.
-
-### 💾 How is this different from saving my chat history?
-
-**Saved chat history is raw data. Athena's session pipeline produces structured knowledge.**
-
-| | Chat Export | Athena `/end` |
-|:--|:---|:---|
-| **Format** | Raw transcript | Structured decisions, patterns, learnings |
-| **Searchable** | Ctrl+F text search | Hybrid RAG (semantic + keyword + graph) |
-| **Compounds** | No — each chat is isolated | Yes — each session builds on all previous |
-| **Portable** | Platform-dependent | Markdown files, model-agnostic |
-
-The difference is the same as raw satellite pixels vs. a processed occupancy analysis — same source data, but one produces actionable insight and the other is just noise.
-
-### 🎁 Why is this open-source and free?
-
-**Because the value isn't in the code — it's in the data.**
-
-The architecture is the storefront. Your sessions, decisions, case studies, and accumulated context — that's the IP. Anyone can fork Athena. Nobody can fork your 500+ sessions of calibrated history.
-
-Publishing the framework doesn't create competitors — it creates **awareness**. Every clone is someone who sees the value of structured AI infrastructure. And anyone disciplined enough to build their own 500 sessions was going to build something regardless — your published architecture just saved them 2 months of engineering.
-
-**Open-source the algorithm. Keep the data.** Same play as Linux (free kernel, $34B support business), Android (free OS, proprietary ecosystem), and Lao Gan Ma (public recipe, sovereign supply chain).
-
-→ Read the full thesis: [The Compounding Effect](The-Compounding-Effect)
+See the [.framework README](../README.md) for a guide.

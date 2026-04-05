@@ -2,7 +2,7 @@
 
 Athena is not just code — it is an opinionated system built on **Sovereign Agency** and **Subjective Utility**.
 
-*Last Updated: 2026-03-10 · v9.4.8*
+*Last Updated: 2026-04-05 · v9.6.6*
 
 ---
 
@@ -63,7 +63,7 @@ Athena is **not** an employee. It is an **Exocortex** — an external brain.
 
 Treat it like a co-founder, not an intern.
 
-This principle is codified as the **[Grace Protocol](https://github.com/winstonkoh87/Athena-Public/blob/main/docs/concepts/Grace_Protocol.md)** — named after Grace Harper (*Terminator: Dark Fate*), a human who volunteered for cybernetic augmentation and retained full agency. Athena builds Graces, not Terminators.
+This principle is codified as the **[Grace Protocol](../docs/concepts/Grace_Protocol.md)** — named after Grace Harper (*Terminator: Dark Fate*), a human who volunteered for cybernetic augmentation and retained full agency. Athena builds Graces, not Terminators.
 
 ---
 
@@ -73,24 +73,10 @@ This principle is codified as the **[Grace Protocol](https://github.com/winstonk
 
 A generic LLM gives the internet's statistically average answer — the response most people would find acceptable. But **statistical correctness and personal correctness are completely different things.**
 
-"My partner cheated — what should I do?" The textbook answer is always "leave." But the *right* answer depends on children, financial dependency, attachment patterns, and terminal goals — variables no generic model has access to. Athena does.
+"My partner cheated — what should I do?" The textbook answer is always "leave." But the *right* answer depends on children, financial entanglement, documented attachment patterns, cultural context, and terminal goals — variables no generic model has access to. The right answer for a recently engaged 28-year-old and a parent of three with 20 years of shared assets are fundamentally different decisions. Athena has that context.
 
 This is the core thesis: Athena's persistent memory and longitudinal context allow it to generate answers calibrated to **your** specific situation — not the modal answer across all possible humans.
 
 ---
 
-## 7. Data Quality > Algorithm Quality
-
-> "The moat isn't the code. The moat is the sessions."
-
-The most sophisticated algorithm fed low-quality data produces garbage. The simplest algorithm fed high-quality data produces actionable insight. Athena is designed around this principle.
-
-Over time, Athena accumulates **empirical data** — your revealed preferences, decision outcomes, blind spot patterns, calibrated frameworks. This data is uniquely yours. It cannot be forked, copied, or replicated by anyone else.
-
-Open-source the algorithm. Keep the data. That's how you build an unfair advantage.
-
-> See [The Compounding Effect](The-Compounding-Effect) for the full data science behind this principle.
-
----
-
-> See [MANIFESTO.md](https://github.com/winstonkoh87/Athena-Public/blob/main/.framework/v8.2-stable/MANIFESTO.md) for the full philosophy.
+> See [MANIFESTO.md](../.framework/v8.2-stable/MANIFESTO.md) for the full philosophy.

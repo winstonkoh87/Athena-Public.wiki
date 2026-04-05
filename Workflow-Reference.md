@@ -1,8 +1,8 @@
 # ⚡ Workflow Reference
 
-Athena uses a "Slash Command" interface to trigger complex agentic behaviors. These commands are defined in `.agent/workflows/`. There are **50+ workflows** available.
+Athena uses a "Slash Command" interface to trigger complex agentic behaviors. These commands are defined in `.agent/workflows/`. There are **66+ workflows** available.
 
-*Last Updated: 2026-03-10 · v9.4.8*
+*Last Updated: 2026-04-05 · v9.6.6*
 
 ---
 
@@ -20,7 +20,7 @@ athena doctor --fix           # Auto-repair fixable issues
 athena doctor --json          # Machine-readable output
 athena save "summary"         # Quicksave checkpoint
 athena --end                  # Close session and save
-athena --version              # Show version (v9.4.8)
+athena --version              # Show version (v9.6.6)
 ```
 
 ---
@@ -105,6 +105,7 @@ athena --version              # Show version (v9.4.8)
 | `/start` | Boot session, load identity and context |
 | `/ultrastart` | **Deep boot** — 20K-token System-2 cognitive priming for high-stakes work |
 | `/end` | Save session, sync memory, commit |
+| `/ultraend` | **Deep close** — cross-session synthesis, CANONICAL reconciliation, reflexion archive. Counterpart to `/ultrastart` |
 | `/think` | Deep reasoning mode |
 | `/ultrathink` | Maximum depth + full context stack |
 | `/research` | Structured multi-source research |
@@ -112,13 +113,13 @@ athena --version              # Show version (v9.4.8)
 | `/brief interview` | Initial user profiling session |
 | `/save` | Quick checkpoint during session |
 
-> See [WORKFLOWS.md](https://github.com/winstonkoh87/Athena-Public/blob/main/docs/WORKFLOWS.md) in the repo for the full list of all 50+ commands.
+> See [WORKFLOWS.md](../docs/WORKFLOWS.md) in the repo for the full list of all 66+ commands.
 
 ---
 
 ## 🛡️ Protocol Usage
 
-Protocols are reusable decision frameworks — "Standard Operating Procedures" for the AI. There are **140+ protocols** across 15 categories.
+Protocols are reusable decision frameworks — "Standard Operating Procedures" for the AI. There are **150+ protocols** across 15 categories.
 
 | Category | Examples |
 |:---------|:---------|

@@ -2,10 +2,7 @@
 
 Athena is domain-agnostic — it adapts to whatever *you* do. Most users converge on six core workflows.
 
-*Last Updated: 2026-03-21 · v9.5.7*
-
-> [!TIP]
-> Every use case below improves with time. On Day 1, Athena gives competent, generic output. By Session 50, it's calibrated to **your** history, preferences, and patterns — producing recommendations no generic AI can match. See [The Compounding Effect](The-Compounding-Effect) for the science behind this.
+*Last Updated: 2026-04-05 · v9.6.6*
 
 ---
 
@@ -13,13 +10,11 @@ Athena is domain-agnostic — it adapts to whatever *you* do. Most users converg
 
 > *"Should I take this job offer? Should I pivot my business? Should I invest in this asset?"*
 
-Athena's [Trilateral Feedback Protocol](https://github.com/winstonkoh87/Athena-Public/blob/main/docs/TRILATERAL_FEEDBACK.md) runs your decision through **3 independent AI models**, cross-validates their reasoning, and synthesizes a weighted recommendation — based on Ray Dalio's Believability-Weighted Decision Making.
+Athena's [Trilateral Feedback Protocol](../docs/TRILATERAL_FEEDBACK.md) runs your decision through **3 independent AI models**, cross-validates their reasoning, and synthesizes a weighted recommendation — based on Ray Dalio's Believability-Weighted Decision Making.
 
 Under the hood, Athena uses **MCDA (Multi-Criteria Decision Analysis)** and **pairwise comparison** — calibrated to *your* history, *your* revealed preferences, and *your* risk profile built over hundreds of sessions. The result isn't generic advice; it's a well-calibrated recommendation tuned to how **you** actually make decisions.
 
 **Key protocols**: Risk of Ruin · Skeptic Gate · Base Rate Audit
-
-**📈 With compounding**: *Session 1 — generic MCDA. Session 50 — MCDA calibrated to your revealed preferences, regret patterns, and 47 previous decisions.*
 
 ---
 
@@ -33,8 +28,6 @@ Athena can **map out multiple scenarios and timelines within minutes** — runni
 
 **Key protocols**: Graph of Thoughts · Prima Facie vs Actuality · Silent Validator
 
-**📈 With compounding**: *Session 1 — generic first-principles breakdown. Session 50 — solution paths ranked against your documented history of what actually worked.*
-
 ---
 
 ## 🔬 Research & Synthesis
@@ -46,8 +39,6 @@ The Cyborg Methodology enforces sentence-level human-AI collaboration — not "d
 The speed differential is the real force multiplier: Athena's exo-cortex can fire **hundreds of queries across your local knowledge base in milliseconds** — cross-referencing session logs, case studies, protocols, and external sources simultaneously.
 
 **Key protocols**: Cyborg Methodology · Deep Research Loop · Ultimate Auditor
-
-**📈 With compounding**: *Session 1 — web search + synthesis. Session 50 — cross-referencing external findings against your own session logs, case studies, and knowledge graph.*
 
 ---
 
@@ -61,8 +52,6 @@ Because your memory lives as **portable Markdown files**, Athena is inherently *
 
 **Key features**: Memory Architecture · Semantic Search · GraphRAG
 
-**📈 With compounding**: *Session 1 — empty memory. Session 50 — searchable archive of your decisions, frameworks, blind spots, and patterns across months of work.*
-
 ---
 
 ## 📐 Strategic Planning
@@ -75,8 +64,6 @@ For quantitative planning, Athena can run **Monte Carlo simulations** (10,000+ r
 
 **Key protocols**: Min-Max Optimization · Prima Facie vs Actuality · Red Team v4
 
-**📈 With compounding**: *Session 1 — generic scenario planning. Session 50 — projections calibrated against your actual track record and historical decision outcomes.*
-
 ---
 
 ## 🧠 Meta-Thinking (Quadrant IV)
@@ -87,6 +74,4 @@ This is the capability most people don't know they need — because by definitio
 
 Athena solves this by combining longitudinal pattern detection (hundreds of sessions of *your* behavior) with the Trilateral Feedback Protocol's multi-model cross-validation. When three independent models converge on a concern you haven't raised, that signal has weight. This isn't generic "have you considered..." prompting — it's **calibrated meta-cognition** built from your actual decision history.
 
-**Key concepts**: [Quadrant IV](https://github.com/winstonkoh87/Athena-Public/blob/main/docs/concepts/Quadrant_IV.md) · Trilateral Feedback · User-Driven RSI
-
-**📈 With compounding**: *Session 1 — generic "have you considered" prompting. Session 50 — blind spot detection calibrated against hundreds of your documented decisions and behavioural patterns.*
+**Key concepts**: [Quadrant IV](../docs/concepts/Quadrant_IV.md) · Trilateral Feedback · User-Driven RSI
