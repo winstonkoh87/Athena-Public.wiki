@@ -2,7 +2,7 @@
 
 Athena is the **Operating System for AI Agents** — a Hybrid RAG system that keeps your data locally (Markdown) and optionally syncs to the cloud (Supabase) for fast semantic retrieval.
 
-*Last Updated: 2026-03-04 · v9.4.1*
+*Last Updated: 2026-06-02 · v9.9.1*
 
 ---
 
@@ -78,7 +78,7 @@ Three primary layers:
 2. **The Brain (`.context/`)**: Long-term memory — session logs, case studies, user profile, active context.
 3. **The Hands (`.agent/`)**: Executable scripts, tools, protocols, workflows.
 
-### The Biological Stack (v9.4.0+)
+### The Biological Stack (v9.9.1+)
 
 Athena also models itself after the human body — built bottom-up by the creator, used top-down by the user:
 
@@ -120,7 +120,7 @@ graph TD
 
 ---
 
-## 🔌 MCP Server (v9.4.1)
+## 🔌 MCP Server (v9.9.1)
 
 9 tools + 2 resources via [Model Context Protocol](https://modelcontextprotocol.io/). Dual transport (stdio + SSE).
 
@@ -158,7 +158,7 @@ Results are reranked using **FlashRank** (lightweight cross-encoder) and scored 
 
 | Layer | Technology | Purpose |
 |:------|:----------|:--------|
-| **SDK** | `athena` Python package (v9.4.1) | Core search, reranking, memory |
+| **SDK** | `athena` Python package (v9.9.1) | Core search, reranking, memory |
 | **Reasoning** | Gemini 3.1 Pro (High) / Claude Opus 4.6 (Thinking) | Multi-model reasoning |
 | **Reranking** | FlashRank | Lightweight cross-encoder RRF |
 | **IDE / Agent** | Antigravity, Cursor, Claude Code, Gemini CLI, VS Code | Agentic development environment |
