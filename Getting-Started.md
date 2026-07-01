@@ -89,12 +89,12 @@ The quickstart needs **zero configuration**. These are only needed for advanced 
 ```bash
 # Required for cloud features
 SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_ANON_KEY=your-anon-key
+SUPABASE_ANON_KEY=your_anon_key_here
 
 # Optional (for multi-model validation)
-ANTHROPIC_API_KEY=your-anthropic-key
-GOOGLE_API_KEY=your-google-api-key
-OPENAI_API_KEY=your-openai-key
+ANTHROPIC_API_KEY=your_anthropic_key_here
+GOOGLE_API_KEY=your_gemini_api_key_here
+OPENAI_API_KEY=your_openai_key_here
 ```
 
 ```bash
