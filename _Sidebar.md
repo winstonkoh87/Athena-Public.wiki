@@ -12,7 +12,7 @@
 
 - [Architecture Overview](Architecture-Overview)
 - [Workflow Reference](Workflow-Reference)
-- [MCP Server](Architecture-Overview#mcp-server-v921)
+- [MCP Server](Architecture-Overview#-mcp-server-v995)
 
 ### 📚 Reference
 

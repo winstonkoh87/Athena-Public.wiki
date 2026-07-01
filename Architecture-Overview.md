@@ -2,13 +2,13 @@
 
 Athena is the **Operating System for AI Agents** — a Hybrid RAG system that keeps your data locally (Markdown) and optionally syncs to the cloud (Supabase) for fast semantic retrieval.
 
-*Last Updated: 2026-06-02 · v9.9.1*
+*Last Updated: 2026-07-01 · v9.9.5*
 
 ---
 
 ## 🧠 The OS Analogy
 
-> **Athena is not a coding assistant. It is the infrastructure that gives AI agents state, time-awareness, and self-correction.**
+> **Athena is not a coding assistant. It is the infrastructure that gives AI agents state, structured reasoning, and governed autonomy.**
 
 | OS Layer | Linux | Athena |
 |----------|-------|--------|
@@ -106,8 +106,8 @@ graph TD
     end
 
     subgraph Intelligence ["AI Models (Any)"]
-        Gemini["Gemini 3 Pro"]
-        Claude["Claude Opus 4.6"]
+        Gemini["Gemini 3.1 Pro"]
+        Claude["Claude Opus 4.8"]
     end
 
     Agent -->|Reads| Framework
@@ -120,7 +120,7 @@ graph TD
 
 ---
 
-## 🔌 MCP Server (v9.9.1)
+## 🔌 MCP Server (v9.9.5)
 
 9 tools + 2 resources via [Model Context Protocol](https://modelcontextprotocol.io/). Dual transport (stdio + SSE).
 
@@ -140,17 +140,19 @@ graph TD
 
 ## ⚡ The Retrieval Pipeline (Hybrid RAG)
 
-Five sources fused via Reciprocal Rank Fusion (RRF):
+Five live channels fused via Reciprocal Rank Fusion (RRF) — **Vector is the only semantic channel**; the rest are lexical (filename/keyword-based):
 
-1. **Canonical Search**: Exact filename and path matching.
-2. **Semantic Search**: Finds conceptually similar documents via embeddings.
-3. **Keyword Search (BM25)**: Finds exact text matches.
-4. **GraphRAG**: Knowledge graph traversal (entities + relationships).
-5. **Tag Index**: Metadata-based lookup across 8,000+ tags.
+1. **Canonical Search**: Keyword match against `CANONICAL.md` (materialized decisions/frameworks).
+2. **Vector Search** *(semantic)*: Chunk-level embeddings (`gemini-embedding-001`, 3072-dim) via Supabase pgvector, cosine similarity.
+3. **SQLite Search**: Local file + tag index.
+4. **Filename Search**: Project-root keyword matching.
+5. **Framework Docs Search**: `.framework/` + memory-bank + `.context/` lookup.
 
-Results are reranked using **FlashRank** (lightweight cross-encoder) and scored by **CognitiveRouter** (adaptive latency by query complexity).
+Results are reranked using a **CrossEncoder** (`cross-encoder/ms-marco-MiniLM-L6-v2`) and scored by an **Adaptive Router** (query-complexity-based channel weighting).
 
-> **Result**: Athena finds the *meaning*, not just the word.
+> **Result**: Athena finds the *meaning*, not just the word — though semantic recall is currently bounded by what's embedded in Supabase (see [SEMANTIC_SEARCH.md](https://github.com/winstonkoh87/Athena-Public/blob/main/docs/SEMANTIC_SEARCH.md) for the honest breakdown).
+>
+> *Two channels — a Tags index and a GraphRAG knowledge-graph pass — were retired in June 2026 as dead weight (zero functional contribution). This page previously described them as active; corrected here.*
 
 ---
 
@@ -158,12 +160,13 @@ Results are reranked using **FlashRank** (lightweight cross-encoder) and scored 
 
 | Layer | Technology | Purpose |
 |:------|:----------|:--------|
-| **SDK** | `athena` Python package (v9.9.1) | Core search, reranking, memory |
-| **Reasoning** | Gemini 3.1 Pro (High) / Claude Opus 4.6 (Thinking) | Multi-model reasoning |
-| **Reranking** | FlashRank | Lightweight cross-encoder RRF |
+| **SDK** | `athena` Python package (v9.9.5) | Core search, reranking, memory |
+| **Reasoning** | Gemini 3.1 Pro (High) / Claude Opus 4.8 (Thinking) / GPT-5.5 (High) | Multi-model reasoning |
+| **Reranking** | Cross-Encoder (`cross-encoder/ms-marco-MiniLM-L6-v2`) | Second-stage reranking after RRF fusion |
 | **IDE / Agent** | Antigravity, Cursor, Claude Code, Gemini CLI, VS Code | Agentic development environment |
-| **Embeddings** | `text-embedding-004` (768-dim) | Google embedding model |
-| **GraphRAG** | NetworkX + Leiden + ChromaDB | Knowledge graph |
-| **Memory** | Supabase + pgvector / local ChromaDB | Vector database |
+| **Embeddings** | `gemini-embedding-001` (3072-dim) | Google embedding model |
+| **Memory** | Supabase + pgvector (chunk-level, exact-scan) | Vector database |
 | **Routing** | Risk-Proportional Triple-Lock (SNIPER / STANDARD / ULTRA) | Adaptive latency by query complexity |
 | **File Watcher** | Watchdog (event-driven) | Auto-index on file change |
+
+> *GraphRAG (NetworkX + Leiden + ChromaDB) was formally removed in June 2026 — dead 16 months, zero functional contribution. Removed from this table; previously listed here as active.*

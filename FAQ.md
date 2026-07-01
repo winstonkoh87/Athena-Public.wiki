@@ -1,6 +1,6 @@
 # ❓ Frequently Asked Questions
 
-*Last Updated: 2026-06-02 · v9.9.1*
+*Last Updated: 2026-07-01 · v9.9.5*
 
 ---
 
@@ -55,7 +55,7 @@ Athena is model-agnostic by design. It's optimized for **Gemini 3 Pro** and **Cl
 
 ### 📉 Does it hallucinate?
 
-All LLMs hallucinate. Athena minimizes this via **Hybrid RAG** — forcing the model to read *your own notes* before answering. Agentic Search adds cosine validation to filter low-confidence results. Five retrieval sources (Canonical, Semantic, BM25, GraphRAG, Tags) are fused via RRF for robust recall.
+All LLMs hallucinate. Athena minimizes this via **Hybrid RAG** — forcing the model to read *your own notes* before answering. Agentic Search adds cosine validation to filter low-confidence results. Five live retrieval channels (Canonical, Vector/semantic, SQLite, Filename, Framework Docs) are fused via RRF, then reranked with a cross-encoder, for robust recall. (A Tags channel and a GraphRAG pass were retired in June 2026 — dead weight, zero functional contribution.)
 
 ### ❓ Won't this eat my subscription tokens?
 
