@@ -119,7 +119,7 @@ athena --version              # Show version (v9.9.9)
 
 ## 🛡️ Protocol Usage
 
-Protocols are reusable decision frameworks — "Standard Operating Procedures" for the AI. There are **457 protocols (423 active)** across 26 categories.
+Protocols are reusable decision frameworks — "Standard Operating Procedures" for the AI. There are **458 protocols (424 active)** across 26 categories.
 
 | Category | Examples |
 |:---------|:---------|
