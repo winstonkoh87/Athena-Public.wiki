@@ -2,7 +2,7 @@
 
 Athena uses a "Slash Command" interface to trigger complex agentic behaviors. These commands are defined in `.agent/workflows/`. There are **76 workflows** (56 root + 20 domain) available.
 
-*Last Updated: 2026-10-06 · v10.0.3*
+*Last Updated: 2026-10-08 · v10.0.5*
 
 ---
 
