@@ -1,6 +1,6 @@
 # ❓ Frequently Asked Questions
 
-*Last Updated: 2026-10-16 · v10.0.5*
+*Last Updated: 2026-10-17 · v10.0.5*
 
 ---
 
