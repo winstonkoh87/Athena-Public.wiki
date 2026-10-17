@@ -1,11 +1,11 @@
 # 🏛️ Welcome to Project Athena
 
-> **The open-source compounding context layer for AI coding agents, portable across IDEs.**
-> Persistent memory, structured reasoning, and governed execution · Own the state, rent the intelligence · MIT Licensed
+> **Local-first memory, decision engine, and governance harness for AI agents — portable across IDEs.**
+> Persistent memory, numeric decision screening, and governed execution · Own the state, rent the intelligence · MIT Licensed
 
-*Last Updated: 2026-10-17 · v10.0.5*
+*Last Updated: 2026-10-17 · v10.0.6*
 
-Athena gives any LLM persistent memory and your lived context across coding sessions. It is the **persistent compounding layer** that operates seamlessly across Claude Code, Antigravity, Cursor, Gemini CLI, and VS Code.
+Athena gives any LLM persistent memory, a deterministic decision and frame engine, and a governance harness across coding sessions. It operates seamlessly across Claude Code, Antigravity, Cursor, Gemini CLI, and VS Code.
 
 | Core Principle | What It Means | Engineering Implementation |
 |:---|:---|:---|
