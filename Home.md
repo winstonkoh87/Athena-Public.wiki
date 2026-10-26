@@ -3,7 +3,7 @@
 > **Local-first memory, decision engine, and governance harness for AI agents — portable across IDEs.**
 > Persistent memory, numeric decision screening, and governed execution · Own the state, rent the intelligence · MIT Licensed
 
-*Last Updated: 2026-10-26 · v10.0.6*
+*Last Updated: 2026-10-27 · v10.0.6*
 
 Athena gives any LLM persistent memory, a deterministic decision and frame engine, and a governance harness across coding sessions. It operates seamlessly across Claude Code, Antigravity, Cursor, Gemini CLI, and VS Code.
 
