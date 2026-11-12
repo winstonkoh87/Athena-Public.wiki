@@ -1,8 +1,8 @@
 # ⚡ Workflow Reference
 
-Athena uses a "Slash Command" interface to trigger complex agentic behaviors. These commands are defined in `.agent/workflows/`. There are **77 workflows** (56 root + 21 domain) available.
+Athena uses a "Slash Command" interface to trigger complex agentic behaviors. These commands are defined in `.agent/workflows/`. There are **78 workflows** (57 root + 21 domain) available.
 
-*Last Updated: 2026-11-04 · v10.0.6*
+*Last Updated: 2026-11-13 · v10.0.6*
 
 ---
 
@@ -114,13 +114,13 @@ athena --version              # Show version (v10.0.6)
 | `/save` | Quick checkpoint during session |
 | `/osint` | Counterparty due diligence & public footprint recon |
 
-> See [WORKFLOWS.md](../docs/WORKFLOWS.md) in the repo for the full list of all 77 commands.
+> See [WORKFLOWS.md](../docs/WORKFLOWS.md) in the repo for the full list of all 78 commands.
 
 ---
 
 ## 🛡️ Protocol Usage
 
-Protocols are reusable decision frameworks — "Standard Operating Procedures" for the AI. There are **462 protocols (428 active)** across 26 categories.
+Protocols are reusable decision frameworks — "Standard Operating Procedures" for the AI. There are **461 protocols (410 active)** across 26 categories.
 
 | Category | Examples |
 |:---------|:---------|
