@@ -1,8 +1,8 @@
 # 🏗️ Architecture Overview
 
-Athena is the **open-source compounding context layer for AI coding agents**, portable across IDEs. It provides persistent memory, structured reasoning, and governed execution across any LLM while keeping 100% of your data locally in plain Markdown on disk.
+Athena is a **local-first memory, decision engine, and governance harness for AI agents — portable across IDEs.** Own the state. Rent the intelligence. It provides persistent memory, numeric decision screening, and governed execution across any LLM while keeping 100% of your data locally in plain Markdown on disk.
 
-*Last Updated: 2026-11-13 · v10.0.6*
+*Last Updated: 2026-11-23 · v10.0.6*
 
 ---
 
