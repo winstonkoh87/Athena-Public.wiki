@@ -3,7 +3,7 @@
 > **Local-first memory, decision engine, and governance harness for AI agents — portable across IDEs.**
 > Persistent memory, numeric decision screening, and governed execution · Own the state, rent the intelligence · MIT Licensed
 
-*Last Updated: 2026-12-11 · v10.0.6*
+*Last Updated: 2026-12-19 · v10.0.6*
 
 Athena gives any LLM persistent memory, a deterministic decision and frame engine, and a governance harness across coding sessions. It operates seamlessly across Claude Code, Antigravity, Cursor, Gemini CLI, and VS Code.
 
@@ -69,4 +69,4 @@ Or use [GitHub Codespaces](https://codespaces.new/winstonkoh87/Athena-Public) fo
 
 - **1.5M+** Reddit Views · **#1 All-Time** on r/ChatGPT · **#2 All-Time** on r/GeminiAI
 - **461** Protocols (**410** active across 26 categories) · **298** Scripts · **79** Slash Workflows · **44** Skills
-- **3,200+** Sessions Logged · **MIT Licensed** · [Main Repository](https://github.com/winstonkoh87/Athena-Public)
+- **3,300+** Sessions Logged · **MIT Licensed** · [Main Repository](https://github.com/winstonkoh87/Athena-Public)
